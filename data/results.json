@@ -1,7 +1,33 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-03T21:56:13+00:00",
+  "updatedAt": "2026-12-04T11:23:48+00:00",
   "results": [
+    {
+      "event": "TSUTAYA春日井店(トレカ) / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-03",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": null,
+      "organizer": "TSUTAYA春日井店(トレカ)",
+      "area": null,
+      "sourceUrl": "https://x.com/TSUTAYAkasugai2/status/2128481217385541711",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/TSUTAYAkasugai2/status/2128481217385541711",
+      "deckUrl": "https://x.com/TSUTAYAkasugai2/status/2128481217385541711",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:23:35+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-04T11:23:35+00:00",
+      "id": "f88748bce253b643289d57a6"
+    },
     {
       "event": "サブカルスペース オタルシス / 大会結果",
       "eventDate": null,
@@ -33,134 +59,6 @@
       "relatedSources": [],
       "sourceId": "reposts",
       "id": "d30abc8759344df8a5e4615d"
-    },
-    {
-      "event": "TCGショップコロッサス@てんちょう / ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-12-03",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": null,
-      "title": "BanG Dream!",
-      "deck": null,
-      "organizer": "TCGショップコロッサス@てんちょう",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdeckbd-570/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/colotcg/status/2121571902024208656",
-      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdeckbd-570/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:16+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-bd-2121571902024208656-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-bd-2121571902024208656-0-300x188.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdeckbd-570/",
-          "alt": "デッキレシピBanG Dream!"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "c9a6de218f183dda3ec452d9"
-    },
-    {
-      "event": "TC バトロコ高田馬場@ / 大会結果",
-      "eventDate": null,
-      "publishedAt": "2026-12-03",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": "ゲン",
-      "title": "リコリス・リコイル",
-      "deck": null,
-      "organizer": "TC バトロコ高田馬場@",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdecklrc-158/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/batolocobaba/status/2122314012029546550",
-      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdecklrc-158/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:16+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-lrc-2122314012029546550-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-lrc-2122314012029546550-0-300x130.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdecklrc-158/",
-          "alt": "デッキレシピリコリス・リコイル"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "b9810ad5b14179d04daa4acc"
-    },
-    {
-      "event": "Card Cellar紙牌屋 / ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-12-03",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": null,
-      "title": "デレマス",
-      "deck": null,
-      "organizer": "Card Cellar紙牌屋",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdeckimc-113/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/CCellar44719/status/2124018384719462719",
-      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdeckimc-113/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:16+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-imc-2124018384719462719-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-imc-2124018384719462719-0-300x180.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdeckimc-113/",
-          "alt": "デッキレシピデレマス"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "b80485edc8c1e9e4b4ce1ae0"
-    },
-    {
-      "event": "銀河卡社 / 大会結果",
-      "eventDate": null,
-      "publishedAt": "2026-12-03",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": null,
-      "title": "『テイルズ オブ』シリーズ",
-      "deck": null,
-      "organizer": "銀河卡社",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdecktal-30/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/GalaxyCardStore/status/2123448675028603152",
-      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdecktal-30/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:16+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-tal-2123448675028603152-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-tal-2123448675028603152-0-300x135.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdecktal-30/",
-          "alt": "デッキレシピ『テイルズ オブ』シリーズ"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "711ba7ee5c966dceed37319e"
     },
     {
       "event": "CarDragon / 公認ショップ大会",
@@ -819,6 +717,45 @@
       "id": "922a80ca0d0dc85097f29910"
     },
     {
+      "event": "TableGameCafe’ Shuffle @大阪/ボードゲームカフェ/トレカ / 公認大会",
+      "eventDate": null,
+      "publishedAt": "2026-12-02",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "GA文庫",
+      "deck": null,
+      "organizer": "TableGameCafe’ Shuffle @大阪/ボードゲームカフェ/トレカ",
+      "area": null,
+      "sourceUrl": "https://x.com/TGCShuffle/status/2128100124790571179",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/TGCShuffle/status/2128100124790571179",
+      "deckUrl": "https://ws4696.xyz/2026/12/04/wsdeckga01-67/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:22:52+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-ga01-2128100124790571179-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-ga01-2128100124790571179-0-300x170.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/04/wsdeckga01-67/",
+          "alt": "デッキレシピGA文庫"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/04/wsdeckga01-67/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "sourceId": "x",
+      "id": "8b87343e3a0888d2b547b115",
+      "xCheckedAt": "2026-12-04T11:23:37+00:00"
+    },
+    {
       "event": "タイトルカップ in WGP26-27 Season1 金沢会場",
       "eventDate": null,
       "publishedAt": "2026-12-02",
@@ -841,6 +778,45 @@
       "images": [],
       "relatedSources": [],
       "id": "8855c2a93cb758c57461a5bf"
+    },
+    {
+      "event": "ホビーステーション名駅店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-02",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "青ブタ",
+      "deck": "桜島麻衣",
+      "organizer": "ホビーステーション名駅店",
+      "area": null,
+      "sourceUrl": "https://x.com/hbst_meieki/status/2128069009132433614",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/hbst_meieki/status/2128069009132433614",
+      "deckUrl": "https://ws4696.xyz/2026/12/04/wsdecksby-213/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:22:52+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-sby-2128069009132433614-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-sby-2128069009132433614-0-300x155.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/04/wsdecksby-213/",
+          "alt": "デッキレシピ青ブタ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/04/wsdecksby-213/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "sourceId": "x",
+      "id": "7ff655c1a0a3afa1477b5128",
+      "xCheckedAt": "2026-12-04T11:23:38+00:00"
     },
     {
       "event": "タイトルカップ in WGP26-27 Season1 金沢会場",
@@ -1291,6 +1267,45 @@
       "id": "1cff578ce7a0fd8bb56718b8"
     },
     {
+      "event": "プリニークラブ各務原本店 / 公認大会",
+      "eventDate": null,
+      "publishedAt": "2026-12-02",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": "ミツキ",
+      "title": "アサルトリリィ",
+      "deck": "サルトリ",
+      "organizer": "プリニークラブ各務原本店",
+      "area": null,
+      "sourceUrl": "https://x.com/prinnyclub/status/2128037256728641871",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/prinnyclub/status/2128037256728641871",
+      "deckUrl": "https://ws4696.xyz/2026/12/04/wsdeckall-293/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:22:52+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-all-2128037256728641871-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-all-2128037256728641871-0-300x178.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/04/wsdeckall-293/",
+          "alt": "デッキレシピアサルトリリィ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/04/wsdeckall-293/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "sourceId": "x",
+      "id": "1bed01d19d6b85b687752382",
+      "xCheckedAt": "2026-12-04T11:23:39+00:00"
+    },
+    {
       "event": "ネオスタンダード in WGP26-27 Season1 金沢会場 Aブロック",
       "eventDate": null,
       "publishedAt": "2026-12-02",
@@ -1417,6 +1432,45 @@
       "relatedSources": [],
       "sourceId": "reposts",
       "id": "d54def174b20a5ef724eed83"
+    },
+    {
+      "event": "【全国発送対応】マスターズスクウェア@移転しました! / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-01",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "全勝",
+      "player": null,
+      "title": "勝利の女神:NIKKE",
+      "deck": null,
+      "organizer": "【全国発送対応】マスターズスクウェア@移転しました!",
+      "area": null,
+      "sourceUrl": "https://x.com/MastersSquare/status/2127729704509767932",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/MastersSquare/status/2127729704509767932",
+      "deckUrl": "https://ws4696.xyz/2026/12/04/wsdecknik-197/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:22:52+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-nik-2127729704509767932-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-nik-2127729704509767932-0-300x179.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/04/wsdecknik-197/",
+          "alt": "デッキレシピ勝利の女神:NIKKE"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/04/wsdecknik-197/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "sourceId": "x",
+      "id": "76605cc073ea6608f10237cb",
+      "xCheckedAt": "2026-12-04T11:23:39+00:00"
     },
     {
       "event": "ブックマーケット高岡店 / ショップ大会",
@@ -1579,6 +1633,45 @@
       "id": "51693ae25d9056acc4bc4134"
     },
     {
+      "event": "アメニティードリーム京都店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-30",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "アネモイ",
+      "deck": null,
+      "organizer": "アメニティードリーム京都店",
+      "area": null,
+      "sourceUrl": "https://x.com/amenitykyoto/status/2127363581398360335",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/amenitykyoto/status/2127363581398360335",
+      "deckUrl": "https://ws4696.xyz/2026/12/04/wsdeckanm-39/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:22:52+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-anm-2127363581398360335-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-anm-2127363581398360335-0-300x179.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/04/wsdeckanm-39/",
+          "alt": "デッキレシピアネモイ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/04/wsdeckanm-39/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "sourceId": "x",
+      "id": "0bd6e5f135d5e45fecbd0ffe",
+      "xCheckedAt": "2026-12-04T11:23:40+00:00"
+    },
+    {
       "event": "プラネット西条中央店 / ショップ大会",
       "eventDate": null,
       "publishedAt": "2026-11-29",
@@ -1609,6 +1702,32 @@
       "relatedSources": [],
       "sourceId": "reposts",
       "id": "6219f88870632dd9512539de"
+    },
+    {
+      "event": "TC バトロコ旭川駅前 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-26",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "タマキ",
+      "title": null,
+      "deck": "大洗女子学園",
+      "organizer": "TC バトロコ旭川駅前",
+      "area": null,
+      "sourceUrl": "https://x.com/batoloco_ashkw/status/2125906086129729802",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/batoloco_ashkw/status/2125906086129729802",
+      "deckUrl": "https://x.com/batoloco_ashkw/status/2125906086129729802",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:23:47+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-04T11:23:47+00:00",
+      "id": "bf292449d6cb4e6a63a67052"
     },
     {
       "event": "ホビーステーション名駅店 / 大会結果",
@@ -1648,6 +1767,32 @@
       "sourceId": "x",
       "id": "c98c73aca2641ff306f6d2d8",
       "xCheckedAt": "2026-12-03T21:56:00+00:00"
+    },
+    {
+      "event": "イエローサブマリン京都店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-25",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "ツバメ",
+      "title": null,
+      "deck": null,
+      "organizer": "イエローサブマリン京都店",
+      "area": null,
+      "sourceUrl": "https://x.com/YS_KYOTO/status/2125532336213352747",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/YS_KYOTO/status/2125532336213352747",
+      "deckUrl": "https://x.com/YS_KYOTO/status/2125532336213352747",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:23:47+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-04T11:23:47+00:00",
+      "id": "a0bcd3980c181732d6c516cc"
     },
     {
       "event": "カードラボ池袋店@新規アルバイトスタッフ募集中 / 大会結果",
@@ -2307,6 +2452,45 @@
       "xCheckedAt": "2026-12-03T21:56:08+00:00"
     },
     {
+      "event": "Card Cellar紙牌屋 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-21",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "デレマス",
+      "deck": null,
+      "organizer": "Card Cellar紙牌屋",
+      "area": null,
+      "sourceUrl": "https://x.com/CCellar44719/status/2124018384719462719",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/CCellar44719/status/2124018384719462719",
+      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdeckimc-113/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:16+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-imc-2124018384719462719-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-imc-2124018384719462719-0-300x180.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdeckimc-113/",
+          "alt": "デッキレシピデレマス"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/03/wsdeckimc-113/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-03"
+        }
+      ],
+      "sourceId": "x",
+      "id": "b80485edc8c1e9e4b4ce1ae0",
+      "xCheckedAt": "2026-12-04T11:23:41+00:00"
+    },
+    {
       "event": "✨ネクストプロ大須2号店✨ / 大会結果",
       "eventDate": null,
       "publishedAt": "2026-11-21",
@@ -2580,6 +2764,162 @@
       "xCheckedAt": "2026-12-03T21:56:07+00:00"
     },
     {
+      "event": "銀河卡社 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-19",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "『テイルズ オブ』シリーズ",
+      "deck": null,
+      "organizer": "銀河卡社",
+      "area": null,
+      "sourceUrl": "https://x.com/GalaxyCardStore/status/2123448675028603152",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/GalaxyCardStore/status/2123448675028603152",
+      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdecktal-30/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:16+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-tal-2123448675028603152-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-tal-2123448675028603152-0-300x135.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdecktal-30/",
+          "alt": "デッキレシピ『テイルズ オブ』シリーズ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/03/wsdecktal-30/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-03"
+        }
+      ],
+      "sourceId": "x",
+      "id": "711ba7ee5c966dceed37319e",
+      "xCheckedAt": "2026-12-04T11:23:42+00:00"
+    },
+    {
+      "event": "🐎TC バトロコ高田馬場🐎@アルバイト募集中 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-16",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "ゲン",
+      "title": "リコリス・リコイル",
+      "deck": null,
+      "organizer": "🐎TC バトロコ高田馬場🐎@アルバイト募集中",
+      "area": null,
+      "sourceUrl": "https://x.com/batolocobaba/status/2122314012029546550",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/batolocobaba/status/2122314012029546550",
+      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdecklrc-158/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:16+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-lrc-2122314012029546550-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-lrc-2122314012029546550-0-300x130.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdecklrc-158/",
+          "alt": "デッキレシピリコリス・リコイル"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/03/wsdecklrc-158/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-03"
+        }
+      ],
+      "sourceId": "x",
+      "id": "b9810ad5b14179d04daa4acc",
+      "xCheckedAt": "2026-12-04T11:23:43+00:00"
+    },
+    {
+      "event": "TCGショップコロッサス@てんちょう🐾 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-14",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "BanG Dream!",
+      "deck": null,
+      "organizer": "TCGショップコロッサス@てんちょう🐾",
+      "area": null,
+      "sourceUrl": "https://x.com/colotcg/status/2121571902024208656",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/colotcg/status/2121571902024208656",
+      "deckUrl": "https://ws4696.xyz/2026/12/03/wsdeckbd-570/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:16+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-bd-2121571902024208656-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-bd-2121571902024208656-0-300x188.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/03/wsdeckbd-570/",
+          "alt": "デッキレシピBanG Dream!"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/03/wsdeckbd-570/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-03"
+        }
+      ],
+      "sourceId": "x",
+      "id": "c9a6de218f183dda3ec452d9",
+      "xCheckedAt": "2026-12-04T11:23:44+00:00"
+    },
+    {
+      "event": "カードボックス橿原店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-14",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "ステラソラ",
+      "deck": null,
+      "organizer": "カードボックス橿原店",
+      "area": null,
+      "sourceUrl": "https://x.com/CARDBOX_K/status/2121536511997038956",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/CARDBOX_K/status/2121536511997038956",
+      "deckUrl": "https://ws4696.xyz/2026/12/04/wsdecksts-30/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-04T11:22:52+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-sts-2121536511997038956-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-sts-2121536511997038956-0-300x181.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/04/wsdecksts-30/",
+          "alt": "デッキレシピステラソラ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/04/wsdecksts-30/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-04"
+        }
+      ],
+      "sourceId": "x",
+      "id": "08ad753f153e14fb414b7bf6",
+      "xCheckedAt": "2026-12-04T11:23:45+00:00"
+    },
+    {
       "event": "サブカルスペース オタルシス / 大会結果",
       "eventDate": null,
       "publishedAt": "2026-11-09",
@@ -2694,6 +3034,38 @@
       "relatedSources": [],
       "sourceId": "reposts",
       "id": "b2ff07669f14aa546b0a4ee6"
+    },
+    {
+      "event": "コーギーアール名古屋店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-08",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "こたちん",
+      "title": "青春ブタ野郎シリーズ",
+      "deck": null,
+      "organizer": "コーギーアール名古屋店",
+      "area": null,
+      "sourceUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "deckUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。成績はチーム順位。各選手の掲載デッキを1件として記録。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-04T11:23:08+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": "cs",
+      "role": "中堅",
+      "team": "こ〇ずヴァイスch",
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-04T11:23:08+00:00",
+      "entryKey": "優勝|中堅|こたちん|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "7b5a947deb477712174846f0"
     },
     {
       "event": "第120回福福杯",
@@ -2880,6 +3252,70 @@
       "sourceId": "x",
       "xCheckedAt": "2026-11-09T02:15:00+00:00",
       "id": "148651b7fbeff635cbe30fec"
+    },
+    {
+      "event": "コーギーアール名古屋店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-08",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "シュネー",
+      "title": "ガールズ&パンツァー",
+      "deck": null,
+      "organizer": "コーギーアール名古屋店",
+      "area": null,
+      "sourceUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "deckUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。成績はチーム順位。各選手の掲載デッキを1件として記録。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-04T11:23:08+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": "cs",
+      "role": "先鋒",
+      "team": "こ〇ずヴァイスch",
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-04T11:23:08+00:00",
+      "entryKey": "優勝|先鋒|シュネー|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "0a282bc51d02dbab748854f2"
+    },
+    {
+      "event": "コーギーアール名古屋店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-08",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "ヒトカスクン",
+      "title": "怪獣8号",
+      "deck": null,
+      "organizer": "コーギーアール名古屋店",
+      "area": null,
+      "sourceUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "deckUrl": "https://x.com/corgi_nagoya/status/2119390764950266044",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。成績はチーム順位。各選手の掲載デッキを1件として記録。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-04T11:23:08+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": "cs",
+      "role": "大将",
+      "team": "こ〇ずヴァイスch",
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-04T11:23:08+00:00",
+      "entryKey": "優勝|大将|ヒトカスクン|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "04e1b6ac884e2c992e63fe30"
     },
     {
       "event": "CarDragon / 公認ショップ大会",
@@ -6908,7 +7344,7 @@
       "role": null,
       "team": "ピーアーク",
       "sourceId": "x",
-      "xCheckedAt": "2026-11-09T02:14:56+00:00",
+      "xCheckedAt": "2026-12-04T11:23:21+00:00",
       "entryKey": "優勝||そん|",
       "game": "ws",
       "contextSourceUrl": null,
@@ -7018,7 +7454,7 @@
       "role": null,
       "team": "ピーアーク",
       "sourceId": "x",
-      "xCheckedAt": "2026-11-09T02:14:56+00:00",
+      "xCheckedAt": "2026-12-04T11:23:21+00:00",
       "entryKey": "優勝||クラウン|",
       "game": "ws",
       "contextSourceUrl": null,
@@ -7089,7 +7525,7 @@
       "role": null,
       "team": "ピーアーク",
       "sourceId": "x",
-      "xCheckedAt": "2026-11-09T02:14:56+00:00",
+      "xCheckedAt": "2026-12-04T11:23:21+00:00",
       "entryKey": "優勝||かれん|",
       "game": "ws",
       "contextSourceUrl": null,
