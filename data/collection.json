@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-04T11:23:48+00:00",
-  "lastAdded": 12,
+  "lastRun": "2026-12-05T04:00:02+00:00",
+  "lastAdded": 10,
   "schedule": {
     "enabled": true,
     "label": "毎朝8時ごろ（GitHub Actions）",
@@ -12,7 +12,7 @@
       "name": "WS公式",
       "url": "https://ws-tcg.com/deckrecipe/recipe_prize/",
       "status": "ok",
-      "checkedAt": "2026-12-04T11:22:28+00:00",
+      "checkedAt": "2026-12-05T03:58:54+00:00",
       "count": 207,
       "message": "公式15ページを確認し、207件の入賞情報を取得。"
     },
@@ -21,34 +21,34 @@
       "name": "しろくろ速報",
       "url": "https://ws4696.xyz/category/deck/feed/",
       "status": "ok",
-      "checkedAt": "2026-12-04T11:22:49+00:00",
-      "count": 54,
-      "message": "最新6ページを確認。順位の対応が不明な投稿と対象外の記事は除外（6記事）。"
+      "checkedAt": "2026-12-05T03:59:12+00:00",
+      "count": 55,
+      "message": "最新6ページを確認。順位の対応が不明な投稿と対象外の記事は除外（5記事）。"
     },
     {
       "id": "x",
       "name": "X（公開投稿）",
       "url": "https://x.com/",
       "status": "partial",
-      "checkedAt": "2026-12-04T11:23:34+00:00",
-      "count": 13,
-      "message": "公開投稿を20件確認し、13件の結果を取得。対応が曖昧な投稿等は6件除外。1件は取得できませんでした。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
+      "checkedAt": "2026-12-05T03:59:50+00:00",
+      "count": 11,
+      "message": "公開投稿を20件確認し、11件の結果を取得。対応が曖昧な投稿等は8件除外。1件は取得できませんでした。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
     },
     {
       "id": "cs",
       "name": "CS主催者（X）",
       "url": "https://x.com/",
       "status": "partial",
-      "checkedAt": "2026-12-04T11:23:04+00:00",
-      "count": 6,
-      "message": "CS主催者の公開投稿を40件確認し、6件の結果を取得。対応が曖昧な投稿等は37件除外。1件は取得できませんでした。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-11-08。コギナゴカップは2026-12-04の検索で直近結果を未確認。コギナゴカップの確認済み結果の最新公開日：2026-11-08。SSSS杯は2026-12-04の検索で直近結果を未確認。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯は2026-12-04の検索で直近結果を未確認。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
+      "checkedAt": "2026-12-05T03:59:25+00:00",
+      "count": 12,
+      "message": "CS主催者の公開投稿を40件確認し、12件の結果を取得。対応が曖昧な投稿等は26件除外。10件は取得できませんでした。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-11-08。コギナゴカップは2026-12-05の検索で直近結果を未確認。コギナゴカップの確認済み結果の最新公開日：2026-11-08。SSSS杯は2026-12-05の検索で直近結果を未確認。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯は2026-12-05の検索で直近結果を未確認。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
     },
     {
       "id": "discovery",
       "name": "X・優先CSの新規検索（Tavily）",
       "url": "https://www.tavily.com/",
-      "checkedAt": "2026-12-04T11:21:36+00:00",
-      "count": 5,
+      "checkedAt": "2026-12-05T03:58:04+00:00",
+      "count": 9,
       "status": "ok",
       "searches": 13,
       "errors": [],
@@ -58,21 +58,26 @@
         "https://x.com/flame_cup_unei/status/2124503187839385655",
         "https://x.com/flame_cup_unei/status/2124503306475376753",
         "https://x.com/fukufuku_ws/status/2126986371453915546",
-        "https://x.com/fukufuku_ws/status/2126873791137763732",
+        "https://x.com/fukufuku_ws/status/2128821641631187177",
         "https://x.com/fukufuku_ws/status/2126863628540551394",
-        "https://x.com/TAGAMI_TCG/status/2128457957910229351",
-        "https://x.com/ws4696/status/2128256646598316219",
-        "https://x.com/ws4696/status/2128629100684447779",
-        "https://x.com/ws4696/status/2128644199884927384",
-        "https://x.com/TSUTAYAkasugai2/status/2128481217385541711",
-        "https://x.com/bookoff464523/status/2128083225365082131"
+        "https://x.com/cardgym/status/2128836982801637856",
+        "https://x.com/TSUTAYA_Card_ks/status/2128800777691164912",
+        "https://x.com/cbstyokohama/status/2128825084672622954",
+        "https://x.com/ws4696/status/2128251614272074034",
+        "https://x.com/ws4696/status/2128271745971106184",
+        "https://x.com/ws4696/status/2128991488403275894",
+        "https://x.com/ayukawa027/status/2127384714482700456",
+        "https://x.com/bookoff464523/status/2128083225365082131",
+        "https://x.com/TC_sannomiya/status/2128752645435503030"
       ],
       "webCandidates": [
         "https://tonamel.com/competition/zmYsc",
         "https://note.com/murato1126/n/nfc10c45d8e7e",
+        "https://x.com/inaba893_ws",
+        "https://x.com/keeenkenkenken",
         "https://www.youtube.com/watch?v=ZSJaFAoaWzU",
-        "https://ws-tcg.com/deckrecipe/5995",
-        "https://ws4696.xyz/2026/12/03/wsdeckanm-37"
+        "https://note.com/murato1126/n/na037f1f208e9",
+        "https://t.co/uT0jmlxq7n"
       ],
       "queries": [
         {
@@ -95,7 +100,7 @@
           "query": "site:x.com \"fukufuku_ws\" \"福福杯\"",
           "postUrls": [
             "https://x.com/fukufuku_ws/status/2126986371453915546",
-            "https://x.com/fukufuku_ws/status/2126873791137763732",
+            "https://x.com/fukufuku_ws/status/2128821641631187177",
             "https://x.com/fukufuku_ws/status/2126863628540551394"
           ]
         },
@@ -124,39 +129,42 @@
           "postUrls": []
         },
         {
-          "query": "\"WSたいCS\" taics1111 結果",
+          "query": "\"WS天井杯\" 10Jo_ceiling 結果",
           "postUrls": []
         },
         {
           "query": "site:x.com \"ヴァイスシュヴァルツ\" \"優勝\"",
           "postUrls": [
-            "https://x.com/TAGAMI_TCG/status/2128457957910229351",
-            "https://x.com/ws4696/status/2128256646598316219",
-            "https://x.com/ws4696/status/2128629100684447779",
-            "https://x.com/ws4696/status/2128644199884927384"
+            "https://x.com/cardgym/status/2128836982801637856",
+            "https://x.com/TSUTAYA_Card_ks/status/2128800777691164912",
+            "https://x.com/cbstyokohama/status/2128825084672622954",
+            "https://x.com/ws4696/status/2128251614272074034",
+            "https://x.com/ws4696/status/2128271745971106184",
+            "https://x.com/ws4696/status/2128991488403275894"
           ]
         },
         {
           "query": "\"ヴァイスシュヴァルツ\" \"大会結果\"",
           "postUrls": [
-            "https://x.com/TSUTAYAkasugai2/status/2128481217385541711",
-            "https://x.com/bookoff464523/status/2128083225365082131"
+            "https://x.com/ayukawa027/status/2127384714482700456",
+            "https://x.com/bookoff464523/status/2128083225365082131",
+            "https://x.com/TC_sannomiya/status/2128752645435503030"
           ]
         }
       ],
       "budget": {
         "month": "2026-12",
-        "monthlyAttempts": 52,
-        "day": "2026-12-04",
-        "dailyAttempts": 26
+        "monthlyAttempts": 65,
+        "day": "2026-12-05",
+        "dailyAttempts": 13
       },
-      "message": "Tavily basicで13検索。優先CS5大会を各2検索。X候補12件（新規5件）、その他Web候補5件。本文で確認できた入賞情報だけ採用します。Web候補は未検証です。今月の検索試行52/900回。"
+      "message": "Tavily basicで13検索。優先CS5大会を各2検索。X候補15件（新規9件）、その他Web候補7件。本文で確認できた入賞情報だけ採用します。Web候補は未検証です。今月の検索試行65/900回。"
     },
     {
       "id": "cs_discovery",
       "name": "CS投稿URLの補助収集",
       "url": "https://search.yahoo.co.jp/realtime",
-      "checkedAt": "2026-12-04T11:22:14+00:00",
+      "checkedAt": "2026-12-05T03:58:44+00:00",
       "status": "ok",
       "count": 3,
       "requests": 9,
@@ -182,6 +190,8 @@
         {
           "name": "福福杯",
           "urls": [
+            "https://x.com/fukufuku_ws/status/2129048132948549738",
+            "https://x.com/fukufuku_ws/status/2128821641631187177",
             "https://x.com/fukufuku_ws/status/2128746125221941258",
             "https://x.com/fukufuku_ws/status/2126994586862223767",
             "https://x.com/fukufuku_ws/status/2126986371453915546",
@@ -191,9 +201,7 @@
             "https://x.com/fukufuku_ws/status/2126863628540551394",
             "https://x.com/fukufuku_ws/status/2126647296146190521",
             "https://x.com/fukufuku_ws/status/2126586903315300861",
-            "https://x.com/fukufuku_ws/status/2126556696399270337",
-            "https://x.com/fukufuku_ws/status/2126284927775707426",
-            "https://x.com/fukufuku_ws/status/2124472970710061535"
+            "https://x.com/fukufuku_ws/status/2126556696399270337"
           ]
         },
         {
@@ -205,6 +213,7 @@
         {
           "name": "SSSS杯",
           "urls": [
+            "https://x.com/SSSS37336553297/status/2128821638716108895",
             "https://x.com/SSSS37336553297/status/2128459241522634878",
             "https://x.com/SSSS37336553297/status/2128096861559128387",
             "https://x.com/SSSS37336553297/status/2127734464327340374",
@@ -215,8 +224,7 @@
             "https://x.com/SSSS37336553297/status/2125922525255540848",
             "https://x.com/SSSS37336553297/status/2125560143136059856",
             "https://x.com/SSSS37336553297/status/2125197749067092092",
-            "https://x.com/SSSS37336553297/status/2124835367270613200",
-            "https://x.com/SSSS37336553297/status/2124472966767640665"
+            "https://x.com/SSSS37336553297/status/2124835367270613200"
           ]
         },
         {
@@ -238,6 +246,7 @@
         {
           "name": "餅CS",
           "urls": [
+            "https://x.com/moti_cs_/status/2128835545598206251",
             "https://x.com/moti_cs_/status/2128467396029767871",
             "https://x.com/moti_cs_/status/2128125276081336609",
             "https://x.com/moti_cs_/status/2127763599024439433",
@@ -247,7 +256,6 @@
             "https://x.com/moti_cs_/status/2126945451148734734",
             "https://x.com/moti_cs_/status/2118695885370749416",
             "https://x.com/moti_cs_/status/2118339291655086559",
-            "https://x.com/moti_cs_/status/2117961261996818441",
             "https://x.com/moti_cs_/status/2117635592465142271",
             "https://x.com/moti_cs_/status/2116811246767100355"
           ]
@@ -267,12 +275,12 @@
   "migrationComplete": true,
   "manualUpdateUrl": "https://github.com/milkyomochi/weiss-results-data/actions/workflows/collect.yml",
   "runStatus": "partial",
-  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/47324483060",
+  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/47476066721",
   "freshness": {
-    "latestResultPublishedAt": "2026-12-03",
-    "latestArticlePublishedAt": "2026-12-04",
-    "recentAdded": 8,
-    "historicalAdded": 4,
+    "latestResultPublishedAt": "2026-12-04",
+    "latestArticlePublishedAt": "2026-12-05",
+    "recentAdded": 10,
+    "historicalAdded": 0,
     "daysSinceLatest": 1
   },
   "reviewHistory": [
