@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-08T07:59:47+00:00",
+  "updatedAt": "2026-12-09T07:22:17+00:00",
   "results": [
     {
       "event": "ブックマーケット高岡店 / 大会結果",
@@ -65,6 +65,116 @@
       "relatedSources": [],
       "sourceId": "reposts",
       "id": "76fa522fea8373a5cf431fdf"
+    },
+    {
+      "event": "カードバンク秋葉原店 / 公認ショップ大会",
+      "eventDate": null,
+      "publishedAt": "2026-12-08",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": "ペケジ",
+      "title": "ペルソナ",
+      "deck": null,
+      "organizer": "カードバンク秋葉原店",
+      "area": null,
+      "sourceUrl": "https://ws4696.xyz/2026/12/08/wsdeckp3-16/",
+      "sourceName": "しろくろ速報",
+      "originalUrl": "https://x.com/card_bankshop/status/2128795435934601341",
+      "deckUrl": "https://ws4696.xyz/2026/12/08/wsdeckp3-16/",
+      "evidence": "repost",
+      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
+      "collectedAt": "2026-12-09T07:21:12+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-p3-2128795435934601341-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-p3-2128795435934601341-0-300x195.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/08/wsdeckp3-16/",
+          "alt": "デッキレシピペルソナ"
+        }
+      ],
+      "relatedSources": [],
+      "sourceId": "reposts",
+      "id": "23cc9089bbd2cfc7a834b172"
+    },
+    {
+      "event": "トレカエース日立鮎川店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-07",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": "ステラソラ8門",
+      "organizer": "トレカエース日立鮎川店",
+      "area": null,
+      "sourceUrl": "https://x.com/ayukawa027/status/2129900849837269382",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/ayukawa027/status/2129900849837269382",
+      "deckUrl": "https://x.com/ayukawa027/status/2129900849837269382",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-09T07:22:02+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:22:02+00:00",
+      "id": "f7b0c541d6cc226323a8c04e"
+    },
+    {
+      "event": "トレジャーコレクション イオンタウン楽々園店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-07",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": null,
+      "organizer": "トレジャーコレクション イオンタウン楽々園店",
+      "area": null,
+      "sourceUrl": "https://x.com/torekore_rakura/status/2129897656554295427",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/torekore_rakura/status/2129897656554295427",
+      "deckUrl": "https://x.com/torekore_rakura/status/2129897656554295427",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-09T07:22:03+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:22:03+00:00",
+      "id": "e7c89b4fdc602ca037d4649c"
+    },
+    {
+      "event": "トレカエース新取手店 / 公認大会",
+      "eventDate": null,
+      "publishedAt": "2026-12-07",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": "ルア",
+      "title": null,
+      "deck": null,
+      "organizer": "トレカエース新取手店",
+      "area": null,
+      "sourceUrl": "https://x.com/BA_torideTA/status/2129909925220639152",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/BA_torideTA/status/2129909925220639152",
+      "deckUrl": "https://x.com/BA_torideTA/status/2129909925220639152",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-09T07:22:02+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:22:02+00:00",
+      "id": "4ac4d3df74cac1c1cf5c4e15"
     },
     {
       "event": "ホビーステーション神戸三宮店🌈にじななシングル取扱予定!!️ / 大会結果",
@@ -551,6 +661,45 @@
       "sourceId": "x",
       "xCheckedAt": "2026-12-05T03:59:51+00:00",
       "id": "e7d2d2929d1b33f62a0dbcb4"
+    },
+    {
+      "event": "TCGショップ ”ディスク” / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-04",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "ホロライブ",
+      "deck": null,
+      "organizer": "TCGショップ ”ディスク”",
+      "area": null,
+      "sourceUrl": "https://x.com/6thedieiscast9/status/2128771389670949044",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/6thedieiscast9/status/2128771389670949044",
+      "deckUrl": "https://ws4696.xyz/2026/12/08/wsdeckhol-769/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-09T07:21:12+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-hol-2128771389670949044-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-hol-2128771389670949044-0-300x179.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/08/wsdeckhol-769/",
+          "alt": "デッキレシピホロライブ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/08/wsdeckhol-769/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "sourceId": "x",
+      "id": "935193909193df18cbc85700",
+      "xCheckedAt": "2026-12-09T07:22:04+00:00"
     },
     {
       "event": "TSUTAYA Trading Card 北千住 / 大会結果",
@@ -2121,38 +2270,6 @@
       "id": "0316274981cd93fdf471fa76"
     },
     {
-      "event": "グランドパンダキャニオン秋葉原店 / 公認ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-12-01",
-      "category": "sanctioned",
-      "categoryReason": "発表文に「公認」の明記あり",
-      "format": null,
-      "placement": "優勝",
-      "player": null,
-      "title": "Summer Pockets",
-      "deck": null,
-      "organizer": "グランドパンダキャニオン秋葉原店",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdecksmp-270/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/Akibagrapan/status/2126913541974503496",
-      "deckUrl": "https://ws4696.xyz/2026/12/01/wsdecksmp-270/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:26+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-smp-2126913541974503496-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-smp-2126913541974503496-0-300x157.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdecksmp-270/",
-          "alt": "デッキレシピサマポケ"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "d54def174b20a5ef724eed83"
-    },
-    {
       "event": "【全国発送対応】マスターズスクウェア@移転しました! / 大会結果",
       "eventDate": null,
       "publishedAt": "2026-12-01",
@@ -2190,70 +2307,6 @@
       "sourceId": "x",
       "id": "76605cc073ea6608f10237cb",
       "xCheckedAt": "2026-12-04T11:23:39+00:00"
-    },
-    {
-      "event": "ブックマーケット高岡店 / ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-12-01",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": null,
-      "title": "【推しの子】",
-      "deck": null,
-      "organizer": "ブックマーケット高岡店",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-207/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/toyama_bm/status/2127003761969393863",
-      "deckUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-207/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:26+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2127003761969393863-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2127003761969393863-0-300x169.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-207/",
-          "alt": "デッキレシピ【推しの子】"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "70daef28fd727af1f17ef33b"
-    },
-    {
-      "event": "三洋堂トレカ館⭐️名張店⭐️ / ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-12-01",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": "ファイヤー",
-      "title": "【推しの子】",
-      "deck": null,
-      "organizer": "三洋堂トレカ館⭐️名張店⭐️",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-208/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/sanyodoTCG_naba/status/2126945001137656056",
-      "deckUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-208/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:26+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2126945001137656056-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2126945001137656056-0-300x176.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-208/",
-          "alt": "デッキレシピ【推しの子】"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "69464ab44398be7fa35721a0"
     },
     {
       "event": "カードショップ竜星のPAO町田店 / 大会結果",
@@ -2424,6 +2477,45 @@
       "id": "db68793a03ed569b405caa60"
     },
     {
+      "event": "グランドパンダキャニオン秋葉原店 / 公認大会",
+      "eventDate": null,
+      "publishedAt": "2026-11-29",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "Summer Pockets",
+      "deck": null,
+      "organizer": "グランドパンダキャニオン秋葉原店",
+      "area": null,
+      "sourceUrl": "https://x.com/Akibagrapan/status/2126913541974503496",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/Akibagrapan/status/2126913541974503496",
+      "deckUrl": "https://ws4696.xyz/2026/12/01/wsdecksmp-270/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:26+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-smp-2126913541974503496-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-smp-2126913541974503496-0-300x157.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdecksmp-270/",
+          "alt": "デッキレシピサマポケ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/01/wsdecksmp-270/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-01"
+        }
+      ],
+      "sourceId": "x",
+      "id": "d54def174b20a5ef724eed83",
+      "xCheckedAt": "2026-12-09T07:22:07+00:00"
+    },
+    {
       "event": "第123回福福杯",
       "eventDate": null,
       "publishedAt": "2026-11-29",
@@ -2486,6 +2578,84 @@
       "game": "ws",
       "contextSourceUrl": null,
       "id": "7356aa242d942e341993de71"
+    },
+    {
+      "event": "ブックマーケット高岡店 🐳🐳🐳 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-29",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "【推しの子】",
+      "deck": null,
+      "organizer": "ブックマーケット高岡店 🐳🐳🐳",
+      "area": null,
+      "sourceUrl": "https://x.com/toyama_bm/status/2127003761969393863",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/toyama_bm/status/2127003761969393863",
+      "deckUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-207/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:26+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2127003761969393863-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2127003761969393863-0-300x169.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-207/",
+          "alt": "デッキレシピ【推しの子】"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/01/wsdeckosk-207/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-01"
+        }
+      ],
+      "sourceId": "x",
+      "id": "70daef28fd727af1f17ef33b",
+      "xCheckedAt": "2026-12-09T07:22:05+00:00"
+    },
+    {
+      "event": "三洋堂トレカ館⭐️名張店⭐️ / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-29",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "ファイヤー",
+      "title": "【推しの子】",
+      "deck": null,
+      "organizer": "三洋堂トレカ館⭐️名張店⭐️",
+      "area": null,
+      "sourceUrl": "https://x.com/sanyodoTCG_naba/status/2126945001137656056",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/sanyodoTCG_naba/status/2126945001137656056",
+      "deckUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-208/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:26+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2126945001137656056-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2126945001137656056-0-300x176.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/01/wsdeckosk-208/",
+          "alt": "デッキレシピ【推しの子】"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/01/wsdeckosk-208/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-01"
+        }
+      ],
+      "sourceId": "x",
+      "id": "69464ab44398be7fa35721a0",
+      "xCheckedAt": "2026-12-09T07:22:06+00:00"
     },
     {
       "event": "第9回ヴァイスコギナゴカップ",
@@ -2955,102 +3125,6 @@
       "xCheckedAt": "2026-12-03T21:56:01+00:00"
     },
     {
-      "event": "グランドパンダキャニオン秋葉原店 / 公認ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-11-24",
-      "category": "sanctioned",
-      "categoryReason": "発表文に「公認」の明記あり",
-      "format": null,
-      "placement": "優勝",
-      "player": null,
-      "title": "青ブタ",
-      "deck": null,
-      "organizer": "グランドパンダキャニオン秋葉原店",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdecksby-212/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/Akibagrapan/status/2124394126624088449",
-      "deckUrl": "https://ws4696.xyz/2026/11/24/wsdecksby-212/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:26+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-sby-2124394126624088449-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-sby-2124394126624088449-0-300x173.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdecksby-212/",
-          "alt": "デッキレシピ青ブタ"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "5e9b9a8833691e59e92f16f7"
-    },
-    {
-      "event": "カードラボ天王寺店@デュエマデッキ買取募集中【大阪】 / ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-11-24",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": "団長@",
-      "title": "ホロライブ",
-      "deck": null,
-      "organizer": "カードラボ天王寺店@デュエマデッキ買取募集中【大阪】",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdeckhol-767/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/tennoji_labo/status/2124767775512273270",
-      "deckUrl": "https://ws4696.xyz/2026/11/24/wsdeckhol-767/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:29+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-hol-2124767775512273270-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-hol-2124767775512273270-0-300x160.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdeckhol-767/",
-          "alt": "デッキレシピホロライブ"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "534044a8bba33a88054e0dd1"
-    },
-    {
-      "event": "三洋堂トレカ館⭐️名張店⭐️ / ショップ大会",
-      "eventDate": null,
-      "publishedAt": "2026-11-24",
-      "category": "unknown",
-      "categoryReason": "公認・非公認の明記を確認できず",
-      "format": null,
-      "placement": "優勝",
-      "player": "ファイヤー",
-      "title": "【推しの子】",
-      "deck": null,
-      "organizer": "三洋堂トレカ館⭐️名張店⭐️",
-      "area": null,
-      "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdeckosk-206/",
-      "sourceName": "しろくろ速報",
-      "originalUrl": "https://x.com/sanyodoTCG_naba/status/2124407052756021681",
-      "deckUrl": "https://ws4696.xyz/2026/11/24/wsdeckosk-206/",
-      "evidence": "repost",
-      "notes": "紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。元投稿の「本日」等から開催日を推定していません。",
-      "collectedAt": "2026-12-03T21:55:27+00:00",
-      "images": [
-        {
-          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2124407052756021681-0.jpg",
-          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2124407052756021681-0-300x225.jpg",
-          "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdeckosk-206/",
-          "alt": "デッキレシピ【推しの子】"
-        }
-      ],
-      "relatedSources": [],
-      "sourceId": "reposts",
-      "id": "3ed0c0fcbb1abdf098f0ada4"
-    },
-    {
       "event": "オレタン松山店 / 大会結果",
       "eventDate": null,
       "publishedAt": "2026-11-24",
@@ -3113,6 +3187,71 @@
       "relatedSources": [],
       "sourceId": "reposts",
       "id": "08ffb77005aa9ee0ae5b6ba4"
+    },
+    {
+      "event": "カードショップギルド / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-23",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": null,
+      "organizer": "カードショップギルド",
+      "area": null,
+      "sourceUrl": "https://x.com/cardshopguild/status/2124812245523984824",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/cardshopguild/status/2124812245523984824",
+      "deckUrl": "https://x.com/cardshopguild/status/2124812245523984824",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-09T07:22:09+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:22:09+00:00",
+      "id": "8a43303940557870ec1b98c2"
+    },
+    {
+      "event": "カードラボ天王寺店@デュエマデッキ買取募集中【大阪】 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-23",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "団長@",
+      "title": "ホロライブ",
+      "deck": null,
+      "organizer": "カードラボ天王寺店@デュエマデッキ買取募集中【大阪】",
+      "area": null,
+      "sourceUrl": "https://x.com/tennoji_labo/status/2124767775512273270",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/tennoji_labo/status/2124767775512273270",
+      "deckUrl": "https://ws4696.xyz/2026/11/24/wsdeckhol-767/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:29+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-hol-2124767775512273270-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-hol-2124767775512273270-0-300x160.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdeckhol-767/",
+          "alt": "デッキレシピホロライブ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/11/24/wsdeckhol-767/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-11-24"
+        }
+      ],
+      "sourceId": "x",
+      "id": "534044a8bba33a88054e0dd1",
+      "xCheckedAt": "2026-12-09T07:22:09+00:00"
     },
     {
       "event": "マト@BM池袋WS/WSR担当 / 大会結果",
@@ -3481,6 +3620,84 @@
       "sourceId": "x",
       "xCheckedAt": "2026-12-07T03:55:10+00:00",
       "id": "6c29bf0c130ee0175f4dc759"
+    },
+    {
+      "event": "グランドパンダキャニオン秋葉原店 / 公認大会",
+      "eventDate": null,
+      "publishedAt": "2026-11-22",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "青ブタ",
+      "deck": null,
+      "organizer": "グランドパンダキャニオン秋葉原店",
+      "area": null,
+      "sourceUrl": "https://x.com/Akibagrapan/status/2124394126624088449",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/Akibagrapan/status/2124394126624088449",
+      "deckUrl": "https://ws4696.xyz/2026/11/24/wsdecksby-212/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:26+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-sby-2124394126624088449-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-sby-2124394126624088449-0-300x173.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdecksby-212/",
+          "alt": "デッキレシピ青ブタ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/11/24/wsdecksby-212/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-11-24"
+        }
+      ],
+      "sourceId": "x",
+      "id": "5e9b9a8833691e59e92f16f7",
+      "xCheckedAt": "2026-12-09T07:22:14+00:00"
+    },
+    {
+      "event": "三洋堂トレカ館⭐️名張店⭐️ / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-11-22",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "ファイヤー",
+      "title": "【推しの子】",
+      "deck": null,
+      "organizer": "三洋堂トレカ館⭐️名張店⭐️",
+      "area": null,
+      "sourceUrl": "https://x.com/sanyodoTCG_naba/status/2124407052756021681",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/sanyodoTCG_naba/status/2124407052756021681",
+      "deckUrl": "https://ws4696.xyz/2026/11/24/wsdeckosk-206/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-03T21:55:27+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2124407052756021681-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/11/deck-osk-2124407052756021681-0-300x225.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/11/24/wsdeckosk-206/",
+          "alt": "デッキレシピ【推しの子】"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/11/24/wsdeckosk-206/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-11-24"
+        }
+      ],
+      "sourceId": "x",
+      "id": "3ed0c0fcbb1abdf098f0ada4",
+      "xCheckedAt": "2026-12-09T07:22:14+00:00"
     },
     {
       "event": "トレジャーコレクション イオンタウン周南久米店 / 大会結果",
@@ -4409,6 +4626,102 @@
       "sourceId": "x",
       "id": "b9810ad5b14179d04daa4acc",
       "xCheckedAt": "2026-12-04T11:23:43+00:00"
+    },
+    {
+      "event": "第121回福福杯",
+      "eventDate": null,
+      "publishedAt": "2026-11-15",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "シングウ",
+      "title": "anemoi",
+      "deck": null,
+      "organizer": "福福トレカ ヴァイスシュヴァルツ|郵送買取実施中!",
+      "area": null,
+      "sourceUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "deckUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。成績はチーム順位。各選手の掲載デッキを1件として記録。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-09T07:21:50+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": "cs",
+      "role": null,
+      "team": "麻雀5",
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:21:50+00:00",
+      "entryKey": "優勝||シングウ|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "f7e27f9ae7c79f8278358cbf"
+    },
+    {
+      "event": "第121回福福杯",
+      "eventDate": null,
+      "publishedAt": "2026-11-15",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "レティシア",
+      "title": "勝利の女神:NIKKE",
+      "deck": null,
+      "organizer": "福福トレカ ヴァイスシュヴァルツ|郵送買取実施中!",
+      "area": null,
+      "sourceUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "deckUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。成績はチーム順位。各選手の掲載デッキを1件として記録。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-09T07:21:50+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": "cs",
+      "role": null,
+      "team": "麻雀5",
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:21:50+00:00",
+      "entryKey": "優勝||レティシア|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "508fbd28032b8d64d206155e"
+    },
+    {
+      "event": "第121回福福杯",
+      "eventDate": null,
+      "publishedAt": "2026-11-15",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": "ユキシロ",
+      "title": "葬送のフリーレン",
+      "deck": null,
+      "organizer": "福福トレカ ヴァイスシュヴァルツ|郵送買取実施中!",
+      "area": null,
+      "sourceUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "deckUrl": "https://x.com/fukufuku_ws/status/2121901615313760673",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。成績はチーム順位。各選手の掲載デッキを1件として記録。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-09T07:21:50+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": "cs",
+      "role": null,
+      "team": "麻雀5",
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-09T07:21:50+00:00",
+      "entryKey": "優勝||ユキシロ|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "08d1175403c50d94dc838854"
     },
     {
       "event": "TCGショップコロッサス@てんちょう🐾 / 大会結果",

@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-08T07:59:47+00:00",
-  "lastAdded": 17,
+  "lastRun": "2026-12-09T07:22:17+00:00",
+  "lastAdded": 9,
   "schedule": {
     "enabled": true,
     "label": "毎朝8時ごろ（GitHub Actions）",
@@ -12,7 +12,7 @@
       "name": "WS公式",
       "url": "https://ws-tcg.com/deckrecipe/recipe_prize/",
       "status": "ok",
-      "checkedAt": "2026-12-08T07:58:30+00:00",
+      "checkedAt": "2026-12-09T07:20:46+00:00",
       "count": 207,
       "message": "公式15ページを確認し、207件の入賞情報を取得。"
     },
@@ -21,7 +21,7 @@
       "name": "しろくろ速報",
       "url": "https://ws4696.xyz/category/deck/feed/",
       "status": "ok",
-      "checkedAt": "2026-12-08T07:58:49+00:00",
+      "checkedAt": "2026-12-09T07:21:08+00:00",
       "count": 55,
       "message": "最新6ページを確認。順位の対応が不明な投稿と対象外の記事は除外（5記事）。"
     },
@@ -29,50 +29,53 @@
       "id": "x",
       "name": "X（公開投稿）",
       "url": "https://x.com/",
-      "status": "partial",
-      "checkedAt": "2026-12-08T07:59:33+00:00",
-      "count": 13,
-      "message": "公開投稿を20件確認し、13件の結果を取得。対応が曖昧な投稿等は7件除外。2件は取得できませんでした。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
+      "status": "ok",
+      "checkedAt": "2026-12-09T07:22:00+00:00",
+      "count": 11,
+      "message": "公開投稿を20件確認し、11件の結果を取得。対応が曖昧な投稿等は9件除外。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
     },
     {
       "id": "cs",
       "name": "CS主催者（X）",
       "url": "https://x.com/",
       "status": "partial",
-      "checkedAt": "2026-12-08T07:59:05+00:00",
-      "count": 3,
-      "message": "CS主催者の公開投稿を40件確認し、3件の結果を取得。対応が曖昧な投稿等は30件除外。9件は取得できませんでした。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-12-06。コギナゴカップは2026-12-08の検索で直近結果を未確認。コギナゴカップの確認済み結果の最新公開日：2026-11-29。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯は2026-12-08の検索で直近結果を未確認。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
+      "checkedAt": "2026-12-09T07:21:25+00:00",
+      "count": 7,
+      "message": "CS主催者の公開投稿を40件確認し、7件の結果を取得。対応が曖昧な投稿等は34件除外。1件は取得できませんでした。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯は2026-12-09の検索で直近結果を未確認。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-12-06。コギナゴカップは2026-12-09の検索で直近結果を未確認。コギナゴカップの確認済み結果の最新公開日：2026-11-29。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
     },
     {
       "id": "discovery",
       "name": "X・優先CSの新規検索（Tavily）",
       "url": "https://www.tavily.com/",
-      "checkedAt": "2026-12-08T07:57:36+00:00",
-      "count": 3,
+      "checkedAt": "2026-12-09T07:19:52+00:00",
+      "count": 7,
       "status": "ok",
       "searches": 13,
       "errors": [],
       "creditsReported": 13,
       "resultUrls": [
-        "https://x.com/FLAME_CUP_unei/status/2125120947707675061",
         "https://x.com/fukufuku_ws/status/2129511261851492847",
         "https://x.com/fukufuku_ws/status/2129531306967003261",
-        "https://x.com/fukufuku_ws/status/2129411040115085410",
+        "https://x.com/fukufuku_ws/status/2130150379081883697",
+        "https://x.com/fukufuku_ws/status/2126863628540551394",
         "https://x.com/ssss37336553297/status/2129497041059659829",
         "https://x.com/ssss37336553297/status/2129423805391294816",
-        "https://x.com/CS_shiga/status/2129488241367896510",
-        "https://x.com/ws4696/status/2128629100684447779",
+        "https://x.com/kizunahi_ijanai/status/2130271726823149624",
+        "https://x.com/kizunahi_ijanai/status/2130135367861108741",
+        "https://x.com/BA_torideTA/status/2129909925220639152",
+        "https://x.com/torekore_rakura/status/2129897656554295427",
+        "https://x.com/ws4696/status/2130063552539181177",
+        "https://x.com/ws4696/status/2130274945733406949",
         "https://x.com/ws4696/status/2130093751850697014",
-        "https://x.com/wsrtcg/status/2129848395942477846",
-        "https://x.com/ws4696/status/2129931433603109148"
+        "https://x.com/ws4696/status/2129931433603109148",
+        "https://x.com/ayukawa027/status/2129900849837269382"
       ],
       "webCandidates": [
-        "https://www.youtube.com/watch?v=apHKU_2w5Cc",
         "https://note.com/murato1126/n/n48956fc610a7",
         "https://note.com/murato1126/n/nfc10c45d8e7e",
-        "https://note.com/dd_masterduel/n/nefd07ce2f6fc",
+        "https://ws-tcg.com/deckrecipe/5995",
         "https://vanguard-gia.blog.jp/archives/1083749202.html",
-        "https://ws4696.xyz/2026/12/08/wsdeckgup-23"
+        "https://ws4696.xyz/category/deck"
       ],
       "queries": [
         {
@@ -81,9 +84,7 @@
         },
         {
           "query": "site:x.com \"FLAME_CUP_unei\" \"ふらめ杯\"",
-          "postUrls": [
-            "https://x.com/FLAME_CUP_unei/status/2125120947707675061"
-          ]
+          "postUrls": []
         },
         {
           "query": "\"福福杯\" 大会結果",
@@ -94,7 +95,8 @@
           "postUrls": [
             "https://x.com/fukufuku_ws/status/2129511261851492847",
             "https://x.com/fukufuku_ws/status/2129531306967003261",
-            "https://x.com/fukufuku_ws/status/2129411040115085410"
+            "https://x.com/fukufuku_ws/status/2130150379081883697",
+            "https://x.com/fukufuku_ws/status/2126863628540551394"
           ]
         },
         {
@@ -115,58 +117,69 @@
         {
           "query": "site:x.com \"SSSS37336553297\" \"SSSS杯\"",
           "postUrls": [
-            "https://x.com/ssss37336553297/status/2129423805391294816"
+            "https://x.com/ssss37336553297/status/2129423805391294816",
+            "https://x.com/ssss37336553297/status/2129497041059659829"
           ]
         },
         {
           "query": "\"キズナ杯\" 大会結果",
-          "postUrls": []
+          "postUrls": [
+            "https://x.com/kizunahi_ijanai/status/2130271726823149624",
+            "https://x.com/kizunahi_ijanai/status/2130135367861108741"
+          ]
         },
         {
           "query": "site:x.com \"kizunahi_ijanai\" \"キズナ杯\"",
-          "postUrls": []
+          "postUrls": [
+            "https://x.com/kizunahi_ijanai/status/2130271726823149624",
+            "https://x.com/kizunahi_ijanai/status/2130135367861108741"
+          ]
         },
         {
-          "query": "\"WSたいCS\" taics1111 結果",
+          "query": "\"WS天井杯\" 10Jo_ceiling 結果",
           "postUrls": []
         },
         {
           "query": "site:x.com \"ヴァイスシュヴァルツ\" \"優勝\"",
           "postUrls": [
-            "https://x.com/CS_shiga/status/2129488241367896510",
-            "https://x.com/ws4696/status/2128629100684447779",
+            "https://x.com/BA_torideTA/status/2129909925220639152",
+            "https://x.com/torekore_rakura/status/2129897656554295427",
+            "https://x.com/ws4696/status/2130063552539181177",
+            "https://x.com/ws4696/status/2130274945733406949",
             "https://x.com/ws4696/status/2130093751850697014",
-            "https://x.com/wsrtcg/status/2129848395942477846"
+            "https://x.com/ws4696/status/2129931433603109148"
           ]
         },
         {
           "query": "\"ヴァイスシュヴァルツ\" \"大会結果\"",
           "postUrls": [
-            "https://x.com/ws4696/status/2129931433603109148"
+            "https://x.com/ayukawa027/status/2129900849837269382"
           ]
         }
       ],
       "budget": {
         "month": "2026-12",
-        "monthlyAttempts": 104,
-        "day": "2026-12-08",
+        "monthlyAttempts": 117,
+        "day": "2026-12-09",
         "dailyAttempts": 13
       },
-      "message": "Tavily basicで13検索。優先CS5大会を各2検索。X候補11件（新規3件）、その他Web候補6件。本文で確認できた入賞情報だけ採用します。Web候補は未検証です。今月の検索試行104/900回。"
+      "message": "Tavily basicで13検索。優先CS5大会を各2検索。X候補15件（新規7件）、その他Web候補5件。本文で確認できた入賞情報だけ採用します。Web候補は未検証です。今月の検索試行117/900回。"
     },
     {
       "id": "cs_discovery",
       "name": "CS投稿URLの補助収集",
       "url": "https://search.yahoo.co.jp/realtime",
-      "checkedAt": "2026-12-08T07:58:16+00:00",
+      "checkedAt": "2026-12-09T07:20:34+00:00",
       "status": "ok",
-      "count": 3,
+      "count": 5,
       "requests": 9,
       "errors": [],
       "organizers": [
         {
           "name": "ふらめ杯",
           "urls": [
+            "https://x.com/FLAME_CUP_unei/status/2130518554672037939",
+            "https://x.com/FLAME_CUP_unei/status/2130240258520584430",
             "https://x.com/FLAME_CUP_unei/status/2129921940622307485",
             "https://x.com/FLAME_CUP_unei/status/2129601819022442940",
             "https://x.com/FLAME_CUP_unei/status/2128805532094062596",
@@ -176,14 +189,13 @@
             "https://x.com/FLAME_CUP_unei/status/2126691155681366089",
             "https://x.com/FLAME_CUP_unei/status/2126184048611754241",
             "https://x.com/FLAME_CUP_unei/status/2125589731195097442",
-            "https://x.com/FLAME_CUP_unei/status/2125120947707675061",
-            "https://x.com/FLAME_CUP_unei/status/2124885023170195935",
-            "https://x.com/FLAME_CUP_unei/status/2124518115270905976"
+            "https://x.com/FLAME_CUP_unei/status/2125120947707675061"
           ]
         },
         {
           "name": "福福杯",
           "urls": [
+            "https://x.com/fukufuku_ws/status/2130210777093279862",
             "https://x.com/fukufuku_ws/status/2130150379081883697",
             "https://x.com/fukufuku_ws/status/2129531306967003261",
             "https://x.com/fukufuku_ws/status/2129511261851492847",
@@ -194,19 +206,17 @@
             "https://x.com/fukufuku_ws/status/2129184016133750975",
             "https://x.com/fukufuku_ws/status/2129048132948549738",
             "https://x.com/fukufuku_ws/status/2128821641631187177",
-            "https://x.com/fukufuku_ws/status/2128746125221941258",
-            "https://x.com/fukufuku_ws/status/2126994586862223767"
+            "https://x.com/fukufuku_ws/status/2128746125221941258"
           ]
         },
         {
           "name": "コギナゴカップ",
-          "urls": [
-            "https://x.com/corgi_nagoya/status/2119393460021317807"
-          ]
+          "urls": []
         },
         {
           "name": "SSSS杯",
           "urls": [
+            "https://x.com/SSSS37336553297/status/2130271191965327541",
             "https://x.com/SSSS37336553297/status/2129908798349352992",
             "https://x.com/SSSS37336553297/status/2129546395984015436",
             "https://x.com/SSSS37336553297/status/2129519064402043176",
@@ -216,6 +226,8 @@
         {
           "name": "キズナ杯",
           "urls": [
+            "https://x.com/kizunahi_ijanai/status/2130271726823149624",
+            "https://x.com/kizunahi_ijanai/status/2130233218062508304",
             "https://x.com/kizunahi_ijanai/status/2125922521119924230",
             "https://x.com/kizunahi_ijanai/status/2125424993547022427",
             "https://x.com/kizunahi_ijanai/status/2123385817947361747",
@@ -253,18 +265,18 @@
           "urls": []
         }
       ],
-      "message": "公開検索ページを9件確認し、主催者の新しい投稿URLを3件発見。本文はX公式oEmbedで別途確認します。"
+      "message": "公開検索ページを9件確認し、主催者の新しい投稿URLを5件発見。本文はX公式oEmbedで別途確認します。"
     }
   ],
   "migrationComplete": true,
   "manualUpdateUrl": "https://github.com/milkyomochi/weiss-results-data/actions/workflows/collect.yml",
   "runStatus": "partial",
-  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/48015116364",
+  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/48251063585",
   "freshness": {
-    "latestResultPublishedAt": "2026-12-06",
+    "latestResultPublishedAt": "2026-12-07",
     "latestArticlePublishedAt": "2026-12-08",
-    "recentAdded": 6,
-    "historicalAdded": 11,
+    "recentAdded": 4,
+    "historicalAdded": 5,
     "daysSinceLatest": 2
   },
   "reviewHistory": [
