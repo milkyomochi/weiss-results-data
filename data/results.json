@@ -1,7 +1,59 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-11T11:54:03+00:00",
+  "updatedAt": "2026-12-12T12:04:13+00:00",
   "results": [
+    {
+      "event": "カードショップ 海賊船 -Starch- / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-11",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": "モモ8扉",
+      "organizer": "カードショップ 海賊船 -Starch-",
+      "area": null,
+      "sourceUrl": "https://x.com/cardshop_Starch/status/2131340332340310341",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/cardshop_Starch/status/2131340332340310341",
+      "deckUrl": "https://x.com/cardshop_Starch/status/2131340332340310341",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-12T12:03:59+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-12T12:03:59+00:00",
+      "id": "e29c6c0bc3aa92a13a843d80"
+    },
+    {
+      "event": "JapanTCGCenter錦糸町マルイ店 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-11",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": "ステラソラ8宝",
+      "organizer": "JapanTCGCenter錦糸町マルイ店",
+      "area": null,
+      "sourceUrl": "https://x.com/JTC_Kinshicho/status/2131296029316452497",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/JTC_Kinshicho/status/2131296029316452497",
+      "deckUrl": "https://x.com/JTC_Kinshicho/status/2131296029316452497",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-12T12:04:01+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-12T12:04:01+00:00",
+      "id": "8290fc46a07f5c3f7a137c19"
+    },
     {
       "event": "能登半島 輪島市 トレカ カーデュア 輪島店 ポケモンカードジム カードショップ 石川県 能登復興 / 大会結果",
       "eventDate": null,
@@ -737,7 +789,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-05T03:59:52+00:00",
+      "xCheckedAt": "2026-12-12T12:04:04+00:00",
       "id": "ed1f8d496f11f6c18633e4bf"
     },
     {
@@ -789,7 +841,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-05T03:59:51+00:00",
+      "xCheckedAt": "2026-12-12T12:04:02+00:00",
       "id": "e7d2d2929d1b33f62a0dbcb4"
     },
     {
@@ -854,7 +906,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-05T03:59:52+00:00",
+      "xCheckedAt": "2026-12-12T12:04:04+00:00",
       "id": "693c548085e28491ef0c752e"
     },
     {
@@ -880,7 +932,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-05T03:59:51+00:00",
+      "xCheckedAt": "2026-12-12T12:04:03+00:00",
       "id": "1ed239b9f2f9d67b7d351612"
     },
     {
@@ -978,7 +1030,7 @@
       ],
       "sourceId": "x",
       "id": "ca12e4754f63965d1723880f",
-      "xCheckedAt": "2026-12-05T03:59:53+00:00"
+      "xCheckedAt": "2026-12-12T12:04:05+00:00"
     },
     {
       "event": "CarDragon / 公認ショップ大会",
@@ -1153,7 +1205,7 @@
       ],
       "sourceId": "x",
       "id": "e1c8be540a40480b37da5c41",
-      "xCheckedAt": "2026-12-05T03:59:55+00:00"
+      "xCheckedAt": "2026-12-12T12:04:09+00:00"
     },
     {
       "event": "トリオサバイバル in WGP26-27 Season1 金沢会場",
@@ -1320,7 +1372,7 @@
       ],
       "sourceId": "x",
       "id": "c5f239a78145f653d3b1bf39",
-      "xCheckedAt": "2026-12-05T03:59:55+00:00"
+      "xCheckedAt": "2026-12-12T12:04:08+00:00"
     },
     {
       "event": "ネオスタンダード in WGP26-27 Season1 金沢会場 Bブロック",
@@ -2149,7 +2201,7 @@
       ],
       "sourceId": "x",
       "id": "bc9a43ae7d0fa5b048b575ca",
-      "xCheckedAt": "2026-12-05T03:59:57+00:00"
+      "xCheckedAt": "2026-12-12T12:04:11+00:00"
     },
     {
       "event": "トレカエース日立鮎川店 / 大会結果",
@@ -2174,7 +2226,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-05T03:59:56+00:00",
+      "xCheckedAt": "2026-12-12T12:04:10+00:00",
       "id": "69c219a6c3f4712162f30099"
     },
     {
@@ -3211,7 +3263,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-04T11:23:47+00:00",
+      "xCheckedAt": "2026-12-12T12:04:12+00:00",
       "id": "a0bcd3980c181732d6c516cc"
     },
     {
@@ -3237,7 +3289,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-05T03:59:58+00:00",
+      "xCheckedAt": "2026-12-12T12:04:13+00:00",
       "id": "51891b076b2912bd8639954c"
     },
     {
@@ -8357,7 +8409,7 @@
       "role": null,
       "team": "P2",
       "sourceId": "x",
-      "xCheckedAt": "2026-12-03T21:55:42+00:00",
+      "xCheckedAt": "2026-12-12T12:03:57+00:00",
       "entryKey": "優勝||ヒース|",
       "game": "ws",
       "contextSourceUrl": null,
@@ -8389,7 +8441,7 @@
       "role": null,
       "team": "P2",
       "sourceId": "x",
-      "xCheckedAt": "2026-12-03T21:55:42+00:00",
+      "xCheckedAt": "2026-12-12T12:03:57+00:00",
       "entryKey": "優勝||bory|",
       "game": "ws",
       "contextSourceUrl": null,
@@ -8421,7 +8473,7 @@
       "role": null,
       "team": "P2",
       "sourceId": "x",
-      "xCheckedAt": "2026-12-03T21:55:42+00:00",
+      "xCheckedAt": "2026-12-12T12:03:57+00:00",
       "entryKey": "優勝||りゅー|",
       "game": "ws",
       "contextSourceUrl": null,
