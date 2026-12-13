@@ -1,7 +1,72 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-12T12:04:13+00:00",
+  "updatedAt": "2026-12-13T09:53:43+00:00",
   "results": [
+    {
+      "event": "ブックオフ広島八木店 トレカ / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-12",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": null,
+      "deck": null,
+      "organizer": "ブックオフ広島八木店 トレカ",
+      "area": null,
+      "sourceUrl": "https://x.com/Bookoff_yagiTCG/status/2131706224144171350",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/Bookoff_yagiTCG/status/2131706224144171350",
+      "deckUrl": "https://x.com/Bookoff_yagiTCG/status/2131706224144171350",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-13T09:53:29+00:00",
+      "images": [],
+      "relatedSources": [],
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-13T09:53:29+00:00",
+      "id": "8f45493c0ba6c5a81e1efb8b"
+    },
+    {
+      "event": "Card Cellar紙牌屋 / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-11",
+      "category": "unknown",
+      "categoryReason": "公認・非公認の明記を確認できず",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "ステラソラ",
+      "deck": null,
+      "organizer": "Card Cellar紙牌屋",
+      "area": null,
+      "sourceUrl": "https://x.com/CCellar44719/status/2131401638023967049",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/CCellar44719/status/2131401638023967049",
+      "deckUrl": "https://ws4696.xyz/2026/12/13/wsdecksts-31/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-13T09:52:44+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-sts-2131401638023967049-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-sts-2131401638023967049-0-300x169.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/13/wsdecksts-31/",
+          "alt": "デッキレシピステラソラ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/13/wsdecksts-31/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-13"
+        }
+      ],
+      "sourceId": "x",
+      "id": "eb4a7df89a0c1744d34b48e0",
+      "xCheckedAt": "2026-12-13T09:53:30+00:00"
+    },
     {
       "event": "カードショップ 海賊船 -Starch- / 大会結果",
       "eventDate": null,
@@ -249,6 +314,45 @@
       "id": "76fa522fea8373a5cf431fdf"
     },
     {
+      "event": "ストレージワン広島店 / 公認大会",
+      "eventDate": null,
+      "publishedAt": "2026-12-08",
+      "category": "sanctioned",
+      "categoryReason": "発表文に「公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": null,
+      "title": "アサルトリリィ",
+      "deck": null,
+      "organizer": "ストレージワン広島店",
+      "area": null,
+      "sourceUrl": "https://x.com/storage0810/status/2130307576327741617",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/storage0810/status/2130307576327741617",
+      "deckUrl": "https://ws4696.xyz/2026/12/13/wsdeckall-294/",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。使用タイトル・画像は紹介記事も参照。開催日を「本日」や年のない日付から推定していません。",
+      "collectedAt": "2026-12-13T09:52:44+00:00",
+      "images": [
+        {
+          "url": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-all-2130307576327741617-0.jpg",
+          "thumbnailUrl": "https://ws4696.xyz/wp-content/uploads/2026/12/deck-all-2130307576327741617-0-300x168.jpg",
+          "sourceUrl": "https://ws4696.xyz/2026/12/13/wsdeckall-294/",
+          "alt": "デッキレシピアサルトリリィ"
+        }
+      ],
+      "relatedSources": [
+        {
+          "url": "https://ws4696.xyz/2026/12/13/wsdeckall-294/",
+          "name": "しろくろ速報",
+          "publishedAt": "2026-12-13"
+        }
+      ],
+      "sourceId": "x",
+      "id": "26fc9db74b5f3915eef8fa8b",
+      "xCheckedAt": "2026-12-13T09:53:30+00:00"
+    },
+    {
       "event": "カードバンク秋葉原店 / 公認ショップ大会",
       "eventDate": null,
       "publishedAt": "2026-12-08",
@@ -333,6 +437,38 @@
       "id": "e7c89b4fdc602ca037d4649c"
     },
     {
+      "event": "ButterBeer / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-07",
+      "category": "independent",
+      "categoryReason": "発表文に「非公認」の明記あり",
+      "format": null,
+      "placement": "優勝",
+      "player": "ALL 8扉",
+      "title": "予選5-1",
+      "deck": null,
+      "organizer": "ButterBeer",
+      "area": null,
+      "sourceUrl": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
+      "deckUrl": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-13T09:53:31+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": null,
+      "role": null,
+      "team": null,
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-13T09:53:31+00:00",
+      "entryKey": "優勝||ALL 8扉|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "570c6a13cfbf7262704e6636"
+    },
+    {
       "event": "トレカエース新取手店 / 公認大会",
       "eventDate": null,
       "publishedAt": "2026-12-07",
@@ -357,6 +493,38 @@
       "sourceId": "x",
       "xCheckedAt": "2026-12-09T07:22:02+00:00",
       "id": "4ac4d3df74cac1c1cf5c4e15"
+    },
+    {
+      "event": "ButterBeer / 大会結果",
+      "eventDate": null,
+      "publishedAt": "2026-12-07",
+      "category": "independent",
+      "categoryReason": "発表文に「非公認」の明記あり",
+      "format": null,
+      "placement": "準優勝",
+      "player": "STS 8宝",
+      "title": "予選6-0",
+      "deck": null,
+      "organizer": "ButterBeer",
+      "area": null,
+      "sourceUrl": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
+      "sourceName": "X",
+      "originalUrl": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
+      "deckUrl": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
+      "evidence": "primary",
+      "notes": "Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。開催日は未確認。",
+      "collectedAt": "2026-12-13T09:53:31+00:00",
+      "images": [],
+      "relatedSources": [],
+      "eventKind": null,
+      "role": null,
+      "team": null,
+      "sourceId": "x",
+      "xCheckedAt": "2026-12-13T09:53:31+00:00",
+      "entryKey": "準優勝||STS 8宝|",
+      "game": "ws",
+      "contextSourceUrl": null,
+      "id": "2e57a04710059998c0b01592"
     },
     {
       "event": "ホビーステーション神戸三宮店🌈にじななシングル取扱予定!!️ / 大会結果",
@@ -607,7 +775,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-06T03:38:58+00:00",
+      "xCheckedAt": "2026-12-13T09:53:32+00:00",
       "id": "c8011a5d4e11ca4bc88ea3fb"
     },
     {
@@ -815,7 +983,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-06T03:39:00+00:00",
+      "xCheckedAt": "2026-12-13T09:53:34+00:00",
       "id": "e8b2f0c19066e8cc2b85f32b"
     },
     {
@@ -3107,7 +3275,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-06T03:39:02+00:00",
+      "xCheckedAt": "2026-12-13T09:53:35+00:00",
       "id": "ffb44c0a6c436be0ebe250dd"
     },
     {
@@ -3147,7 +3315,7 @@
       ],
       "sourceId": "x",
       "id": "6219f88870632dd9512539de",
-      "xCheckedAt": "2026-12-06T03:39:02+00:00"
+      "xCheckedAt": "2026-12-13T09:53:36+00:00"
     },
     {
       "event": "Japan TCG Center本厚木駅前店 / 公認大会",
@@ -3172,7 +3340,7 @@
       "images": [],
       "relatedSources": [],
       "sourceId": "x",
-      "xCheckedAt": "2026-12-06T03:39:03+00:00",
+      "xCheckedAt": "2026-12-13T09:53:37+00:00",
       "id": "0a1758cdc9bb8aa4dcd10bb5"
     },
     {
@@ -3368,7 +3536,7 @@
       ],
       "sourceId": "x",
       "id": "df0fc9e5157a30b46943ce58",
-      "xCheckedAt": "2026-12-03T21:56:01+00:00"
+      "xCheckedAt": "2026-12-13T09:53:41+00:00"
     },
     {
       "event": "イーフォーラム河内長野店【ゲームトレカ】 / 大会結果",
@@ -3407,7 +3575,7 @@
       ],
       "sourceId": "x",
       "id": "8338d1cdf2a7b4093178763f",
-      "xCheckedAt": "2026-12-03T21:56:01+00:00"
+      "xCheckedAt": "2026-12-13T09:53:40+00:00"
     },
     {
       "event": "オレタン松山店 / 大会結果",
