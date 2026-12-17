@@ -1,5 +1,5 @@
 {
-  "lastDiscoveryAt": "2026-12-16",
+  "lastDiscoveryAt": "2026-12-17",
   "accounts": [
     "saikoro1to3",
     "prinnyclub",
@@ -1278,28 +1278,28 @@
       "url": "https://x.com/moti_cs_/status/2095494800711860551",
       "discoveredAt": "2026-09-16T23:03:28+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-06T03:38:56+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:25+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/moti_cs_/status/2095865555001688550",
       "discoveredAt": "2026-09-16T23:03:28+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-06T03:38:52+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:22+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/moti_cs_/status/2096194617003929606",
       "discoveredAt": "2026-09-16T23:03:28+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-05T03:59:30+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:18+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/moti_cs_/status/2098966811115147527",
       "discoveredAt": "2026-09-16T23:03:28+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-04T11:23:32+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:13+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1768,7 +1768,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-09-22T12:40:08+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E9%A4%85CS&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:24+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:06+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1776,7 +1776,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-09-22T12:40:08+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E9%A4%85CS&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:28+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:09+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1784,7 +1784,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-09-22T12:40:08+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E9%A4%85CS&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:18+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:29+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1850,7 +1850,7 @@
       "url": "https://x.com/corgi_nagoya/status/2097612396437373402",
       "discoveredAt": "2026-09-22T23:03:11+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-09T07:21:57+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:20+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1926,14 +1926,14 @@
       "url": "https://x.com/corgi_nagoya/status/2097951219138617704",
       "discoveredAt": "2026-09-23T23:02:59+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-08T07:59:32+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:15+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/corgi_nagoya/status/2098030290103115843",
       "discoveredAt": "2026-09-23T23:02:59+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-08T07:59:28+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:11+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -2557,7 +2557,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-10-01T23:03:33+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%82%AD%E3%82%BA%E3%83%8A%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:21+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:28+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -2835,7 +2835,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-10-06T23:04:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%82%AD%E3%82%BA%E3%83%8A%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:17+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:25+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -2867,7 +2867,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-10-07T23:03:52+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%82%AD%E3%82%BA%E3%83%8A%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:13+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:21+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4202,7 +4202,7 @@
       "url": "https://x.com/kizunahi_ijanai/status/2114282056251535476",
       "discoveredAt": "2026-10-26T00:51:30+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:20:48+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:17+00:00",
       "lastCheckOutcome": "error"
     },
     {
@@ -4825,7 +4825,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-03T03:47:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%82%AD%E3%82%BA%E3%83%8A%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-09T07:21:58+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:13+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5477,7 +5477,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-09T02:13:37+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-07T03:54:58+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:28+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5581,7 +5581,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-10T04:26:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:20+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:30+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5589,7 +5589,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-10T04:26:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-09T07:21:51+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:24+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5643,7 +5643,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-11T02:23:13+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:16+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:26+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5651,7 +5651,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-11T02:23:13+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-02T17:58:05+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:20+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5659,7 +5659,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-12T03:29:57+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:11+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:23+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5667,7 +5667,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-12T03:29:57+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-03T21:55:43+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:16+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5728,7 +5728,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-13T03:02:10+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:07+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:18+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5805,7 +5805,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-14T02:48:52+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-06T03:38:54+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:12+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5912,14 +5912,14 @@
       "url": "https://x.com/kizunahi_ijanai/status/2121889195602186743",
       "discoveredAt": "2026-11-16T02:28:54+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-09T07:21:52+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:08+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/kizunahi_ijanai/status/2121889346014134331",
       "discoveredAt": "2026-11-16T02:28:54+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-09T07:21:46+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:05+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6505,7 +6505,7 @@
       "url": "https://x.com/fukufuku_ws/status/2124103142820499790",
       "discoveredAt": "2026-11-22T02:44:20+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-06T03:38:57+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:23+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6545,7 +6545,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-22T02:45:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:28+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:27+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6695,7 +6695,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-23T03:22:38+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:12+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:03+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -6703,7 +6703,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-23T03:22:38+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:15+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:07+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6711,7 +6711,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-23T03:22:38+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:19+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:11+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6719,7 +6719,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-23T03:22:38+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:24+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:15+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6727,7 +6727,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-23T03:22:38+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-09T07:21:32+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:19+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6764,14 +6764,14 @@
       "url": "https://x.com/flame_cup_unei/status/2124503187839385655",
       "discoveredAt": "2026-11-24T06:35:39+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:21:02+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:14+00:00",
       "lastCheckOutcome": "error"
     },
     {
       "url": "https://x.com/flame_cup_unei/status/2124503306475376753",
       "discoveredAt": "2026-11-24T06:35:39+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:20:58+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:10+00:00",
       "lastCheckOutcome": "error"
     },
     {
@@ -6795,13 +6795,13 @@
     {
       "url": "https://x.com/cardshopguild/status/2124812245523984824",
       "discoveredAt": "2026-11-24T06:35:39+00:00",
-      "lastCheckedAt": "2026-12-09T07:22:09+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:44+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/ws4696/status/2125020321527029842",
       "discoveredAt": "2026-11-24T06:35:39+00:00",
-      "lastCheckedAt": "2026-12-09T07:22:08+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:43+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -7083,7 +7083,7 @@
     {
       "url": "https://x.com/CS_shiga/status/2126991870425506126",
       "discoveredAt": "2026-11-30T03:50:44+00:00",
-      "lastCheckedAt": "2026-12-07T03:55:07+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:39+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -7152,17 +7152,17 @@
     },
     {
       "url": "https://x.com/TSUTAYA1410/status/2126522484065464533",
-      "lastCheckedAt": "2026-12-07T03:55:10+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:42+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/bigmagicmato/status/2126559098514952264",
-      "lastCheckedAt": "2026-12-07T03:55:09+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:42+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/poyonnmaru/status/2126671077317472488",
-      "lastCheckedAt": "2026-12-07T03:55:08+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:41+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -7191,17 +7191,17 @@
     },
     {
       "url": "https://x.com/Akibagrapan/status/2126913541974503496",
-      "lastCheckedAt": "2026-12-09T07:22:07+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:40+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/sanyodoTCG_naba/status/2126945001137656056",
-      "lastCheckedAt": "2026-12-09T07:22:06+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:39+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/toyama_bm/status/2127003761969393863",
-      "lastCheckedAt": "2026-12-09T07:22:05+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:38+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -7231,7 +7231,7 @@
     {
       "url": "https://x.com/bookoff464523/status/2128083225365082131",
       "discoveredAt": "2026-12-02T17:56:28+00:00",
-      "lastCheckedAt": "2026-12-14T10:23:04+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:37+00:00",
       "lastCheckOutcome": "error"
     },
     {
@@ -7290,7 +7290,7 @@
     },
     {
       "url": "https://x.com/bulldor777/status/2124880912899023098",
-      "lastCheckedAt": "2026-12-03T21:56:02+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:44+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -7387,7 +7387,7 @@
     {
       "url": "https://x.com/touchxxkdt/status/2128450006567018502",
       "discoveredAt": "2026-12-03T21:54:02+00:00",
-      "lastCheckedAt": "2026-12-14T10:23:03+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:36+00:00",
       "lastCheckOutcome": "error"
     },
     {
@@ -7755,14 +7755,14 @@
       "url": "https://x.com/ssss37336553297/status/2129423805391294816",
       "discoveredAt": "2026-12-07T03:53:12+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:20:56+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:08+00:00",
       "lastCheckOutcome": "error"
     },
     {
       "url": "https://x.com/ssss37336553297/status/2129497041059659829",
       "discoveredAt": "2026-12-07T03:53:12+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:20:52+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:04+00:00",
       "lastCheckOutcome": "error"
     },
     {
@@ -7885,17 +7885,17 @@
     },
     {
       "url": "https://x.com/bigmagicmato/status/2129137864923640110",
-      "lastCheckedAt": "2026-12-08T07:59:40+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:35+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/bigmagicmato/status/2129141332564394381",
-      "lastCheckedAt": "2026-12-08T07:59:39+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:34+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/CARDBOX_K/status/2129155069702783404",
-      "lastCheckedAt": "2026-12-08T07:59:39+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:34+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -8009,7 +8009,7 @@
     },
     {
       "url": "https://x.com/6thedieiscast9/status/2128771389670949044",
-      "lastCheckedAt": "2026-12-09T07:22:04+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:36+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -8249,14 +8249,14 @@
       "url": "https://x.com/flame_cup_unei/status/2132087428756451532",
       "discoveredAt": "2026-12-14T10:20:47+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:20:50+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:06+00:00",
       "lastCheckOutcome": "error"
     },
     {
       "url": "https://x.com/flame_cup_unei/status/2132088090705727850",
       "discoveredAt": "2026-12-14T10:20:47+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-15T16:20:46+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:03+00:00",
       "lastCheckOutcome": "error"
     },
     {
@@ -8709,6 +8709,38 @@
       "url": "https://x.com/CCellar44719/status/2132521724927472044",
       "lastCheckedAt": "2026-12-16T10:02:27+00:00",
       "lastCheckOutcome": "parsed"
+    },
+    {
+      "url": "https://x.com/ws4696/status/2132962655384039440",
+      "discoveredAt": "2026-12-17T02:55:34+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:33+00:00",
+      "lastCheckOutcome": "no_result"
+    },
+    {
+      "url": "https://x.com/ws4696/status/2132977754878742937",
+      "discoveredAt": "2026-12-17T02:55:34+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:32+00:00",
+      "lastCheckOutcome": "no_result"
+    },
+    {
+      "url": "https://x.com/cherumo2010/status/2133155492910481555",
+      "discoveredAt": "2026-12-17T02:55:34+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:31+00:00",
+      "lastCheckOutcome": "parsed"
+    },
+    {
+      "url": "https://x.com/bo_mizonokuchi/status/2133166248808837516",
+      "discoveredAt": "2026-12-17T02:55:34+00:00",
+      "lastCheckedAt": "2026-12-17T02:57:31+00:00",
+      "lastCheckOutcome": "parsed"
+    },
+    {
+      "url": "https://x.com/SSSS37336553297/status/2133170292038287557",
+      "eventKind": "cs",
+      "discoveredAt": "2026-12-17T02:56:15+00:00",
+      "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
+      "lastCheckedAt": "2026-12-17T02:57:02+00:00",
+      "lastCheckOutcome": "no_result"
     }
   ],
   "csOrganizers": [
@@ -8721,14 +8753,14 @@
         "ふらめ杯 優勝",
         "site:x.com/FLAME_CUP_unei 優勝"
       ],
-      "lastDiscoveryAt": "2026-12-16",
+      "lastDiscoveryAt": "2026-12-17",
       "lastDiscoveryOutcome": "candidates_found",
       "lastConfirmedPublishedAt": "2026-09-12",
       "lastConfirmedResultUrl": "https://x.com/FLAME_CUP_unei/status/2098713304852316356",
       "discoveryNote": "大会名・アカウントをrecency=14で公開検索。前回確認済みより新しい結果は未確認。開催中止・結果未発表を意味せず、全投稿の網羅でもありません。",
       "discoveryFailure": "Xの通常投稿ページはHTTP 403で取得できませんでした。公式公開oEmbedで4投稿の本文・公開日は確認済みです。",
       "failedSourceUrl": "https://x.com/FLAME_CUP_unei/status/2098713774433968395",
-      "lastSearchAttemptAt": "2026-12-16T10:00:30+00:00",
+      "lastSearchAttemptAt": "2026-12-17T02:55:34+00:00",
       "lastSearchOutcome": "candidates_found"
     },
     {
@@ -8740,12 +8772,12 @@
         "福福杯 優勝",
         "site:x.com/fukufuku_ws 優勝"
       ],
-      "lastDiscoveryAt": "2026-12-16",
+      "lastDiscoveryAt": "2026-12-17",
       "lastDiscoveryOutcome": "candidates_found",
       "lastConfirmedPublishedAt": "2026-12-13",
       "lastConfirmedResultUrl": "https://x.com/fukufuku_ws/status/2132052199085895737",
       "discoveryNote": "大会名・アカウントをrecency=14で公開検索。前回確認済みより新しい結果は未確認。開催中止・結果未発表を意味せず、全投稿の網羅でもありません。",
-      "lastSearchAttemptAt": "2026-12-16T10:00:30+00:00",
+      "lastSearchAttemptAt": "2026-12-17T02:55:34+00:00",
       "lastSearchOutcome": "candidates_found"
     },
     {
@@ -8757,12 +8789,12 @@
         "コギナゴカップ 優勝",
         "site:x.com/corgi_nagoya 優勝"
       ],
-      "lastDiscoveryAt": "2026-12-16",
+      "lastDiscoveryAt": "2026-12-17",
       "lastDiscoveryOutcome": "no_recent_result",
       "lastConfirmedPublishedAt": "2026-11-29",
       "lastConfirmedResultUrl": "https://x.com/corgi_nagoya/status/2126985315386892737",
       "discoveryNote": "大会名・アカウントをrecency=14で公開検索。新しい結果は未確認。開催中止・結果未発表を意味しません。",
-      "lastSearchAttemptAt": "2026-12-16T10:00:30+00:00",
+      "lastSearchAttemptAt": "2026-12-17T02:55:34+00:00",
       "lastSearchOutcome": "no_candidates"
     },
     {
@@ -8774,14 +8806,14 @@
         "SSSS杯 優勝",
         "site:x.com/SSSS37336553297 優勝"
       ],
-      "lastDiscoveryAt": "2026-12-16",
+      "lastDiscoveryAt": "2026-12-17",
       "lastDiscoveryOutcome": "candidates_found",
       "lastConfirmedPublishedAt": "2026-09-13",
       "lastConfirmedResultUrl": "https://x.com/SSSS37336553297/status/2099073550821056585",
       "discoveryNote": "大会名・アカウントをrecency=14で公開検索。前回確認済みより新しい結果は未確認。開催中止・結果未発表を意味せず、全投稿の網羅でもありません。",
       "discoveryFailure": "主催者案内からリンクされたTonamel大会ページは取得できませんでした。主催者の案内・結果と参加者の同回WS表記は公開oEmbedで確認済み。",
       "failedSourceUrl": "https://tonamel.com/competition/RVlyW",
-      "lastSearchAttemptAt": "2026-12-16T10:00:30+00:00",
+      "lastSearchAttemptAt": "2026-12-17T02:55:34+00:00",
       "lastSearchOutcome": "candidates_found"
     },
     {
@@ -8794,14 +8826,14 @@
         "site:x.com/kizunahi_ijanai 優勝",
         "site:note.com/ws_final キズナ杯 運営レポート"
       ],
-      "lastDiscoveryAt": "2026-12-16",
+      "lastDiscoveryAt": "2026-12-17",
       "lastDiscoveryOutcome": "candidates_found",
       "lastConfirmedPublishedAt": "2026-09-20",
       "lastConfirmedResultUrl": "https://x.com/kizunahi_ijanai/status/2101596751660757409",
       "discoveryNote": "大会名・アカウントをrecency=14で公開検索。新しい結果は未確認。開催中止・結果未発表を意味しません。",
       "lastSupplementedAt": "2026-09-11",
       "lastSupplementSourceUrl": "https://note.com/ws_final/n/n22926cf66697",
-      "lastSearchAttemptAt": "2026-12-16T10:00:30+00:00",
+      "lastSearchAttemptAt": "2026-12-17T02:55:34+00:00",
       "lastSearchOutcome": "candidates_found"
     },
     {
@@ -8859,16 +8891,16 @@
       ],
       "discoveryNote": "ユーザー指定で通常のCS収集対象に追加。検索で発見した投稿は公開oEmbed等で本文を確認してから採用します。",
       "discoveryQuery": "天井杯",
-      "lastSearchAttemptAt": "2026-12-13T09:51:25+00:00",
+      "lastSearchAttemptAt": "2026-12-17T02:55:34+00:00",
       "lastSearchOutcome": "no_candidates",
-      "lastDiscoveryAt": "2026-12-13",
+      "lastDiscoveryAt": "2026-12-17",
       "lastDiscoveryOutcome": "no_recent_result"
     }
   ],
   "tavilyBudget": {
     "month": "2026-12",
-    "monthlyAttempts": 208,
-    "day": "2026-12-16",
-    "dailyAttempts": 26
+    "monthlyAttempts": 221,
+    "day": "2026-12-17",
+    "dailyAttempts": 13
   }
 }
