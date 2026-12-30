@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-30T07:51:19+00:00",
-  "lastAdded": 19,
+  "lastRun": "2026-12-30T08:25:03+00:00",
+  "lastAdded": 20,
   "schedule": {
     "enabled": true,
     "label": "毎朝8時ごろ（GitHub Actions）",
@@ -12,7 +12,7 @@
       "name": "WS公式",
       "url": "https://ws-tcg.com/deckrecipe/recipe_prize/",
       "status": "ok",
-      "checkedAt": "2026-12-30T07:49:56+00:00",
+      "checkedAt": "2026-12-30T08:23:24+00:00",
       "count": 215,
       "message": "公式15ページを確認し、215件の入賞情報を取得。",
       "attempted": 15,
@@ -23,21 +23,10 @@
       "name": "しろくろ速報",
       "url": "https://ws4696.xyz/category/deck/feed/",
       "status": "ok",
-      "checkedAt": "2026-12-30T07:50:17+00:00",
-      "count": 19,
-      "message": "6ページ中6ページを確認。順位の対応が不明な投稿と対象外の記事は除外（41記事）。",
+      "checkedAt": "2026-12-30T08:24:04+00:00",
+      "count": 18,
+      "message": "6ページ中6ページを確認。順位の対応が不明な投稿と対象外の記事は除外（42記事）。",
       "attempted": 6,
-      "failed": 0
-    },
-    {
-      "id": "x",
-      "name": "X（公開投稿）",
-      "url": "https://x.com/",
-      "status": "ok",
-      "checkedAt": "2026-12-30T07:51:04+00:00",
-      "count": 19,
-      "message": "公開投稿を20件確認し、19件の結果を取得。未掲載候補15件を再確認。対応が曖昧な投稿等は1件除外。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
-      "attempted": 20,
       "failed": 0
     },
     {
@@ -45,10 +34,21 @@
       "name": "CS主催者（X）",
       "url": "https://x.com/",
       "status": "ok",
-      "checkedAt": "2026-12-30T07:50:34+00:00",
-      "count": 3,
-      "message": "CS主催者の公開投稿を40件確認し、3件の結果を取得。対応が曖昧な投稿等は39件除外。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-12-27。コギナゴカップの確認済み結果の最新公開日：2026-11-29。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
+      "checkedAt": "2026-12-30T08:24:20+00:00",
+      "count": 9,
+      "message": "CS主催者の公開投稿を40件確認し、9件の結果を取得。対応が曖昧な投稿等は37件除外。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-12-27。コギナゴカップの確認済み結果の最新公開日：2026-11-29。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
       "attempted": 40,
+      "failed": 0
+    },
+    {
+      "id": "x",
+      "name": "X（公開投稿）",
+      "url": "https://x.com/",
+      "status": "ok",
+      "checkedAt": "2026-12-30T08:24:48+00:00",
+      "count": 20,
+      "message": "公開投稿を20件確認し、20件の結果を取得。未掲載候補20件を再確認。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
+      "attempted": 20,
       "failed": 0
     },
     {
@@ -222,15 +222,17 @@
         "day": "2026-12-30",
         "dailyAttempts": 26
       },
-      "message": "Tavily basicで13検索。優先CS5大会を各2検索。X候補36件（新規6件）、その他Web候補4件。本文で確認できた入賞情報だけ採用します。Web候補は未検証です。今月の検索試行403/900回。"
+      "message": "当日の検証済み検索結果を再利用。今回の新規検索は0回。元の検索日時と件数を表示。",
+      "reused": true,
+      "searchesThisRun": 0
     },
     {
       "id": "cs_discovery",
       "name": "CS投稿URLの補助収集",
       "url": "https://search.yahoo.co.jp/realtime",
-      "checkedAt": "2026-12-30T07:49:43+00:00",
+      "checkedAt": "2026-12-30T08:23:09+00:00",
       "status": "ok",
-      "count": 1,
+      "count": 0,
       "requests": 9,
       "errors": [],
       "organizers": [
@@ -324,18 +326,18 @@
           "urls": []
         }
       ],
-      "message": "公開検索ページを9件確認し、主催者の新しい投稿URLを1件発見。本文はX公式oEmbedで別途確認します。"
+      "message": "公開検索ページを9件確認し、主催者の新しい投稿URLを0件発見。本文はX公式oEmbedで別途確認します。"
     }
   ],
   "migrationComplete": true,
   "manualUpdateUrl": "https://github.com/milkyomochi/weiss-results-data/actions/workflows/collect.yml",
   "runStatus": "ok",
-  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/52706164578",
+  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/52711117845",
   "freshness": {
     "latestResultPublishedAt": "2026-12-29",
     "latestArticlePublishedAt": "2026-12-20",
-    "recentAdded": 10,
-    "historicalAdded": 9,
+    "recentAdded": 1,
+    "historicalAdded": 19,
     "daysSinceLatest": 1
   },
   "reviewHistory": [
@@ -367,5 +369,14 @@
       "message": "新規抽出のうち対象期間外で選手・タイトル対応未確認等の5件を未掲載としました。うち2件は予選成績のタイトル誤解析を検出。既存公開記録・画像は保持。公認店舗3件の欠けた選手名等は公開oEmbedを読み補完済み。"
     }
   ],
-  "blockingSources": []
+  "blockingSources": [],
+  "quality": {
+    "records": 1075,
+    "aliases": 9,
+    "images": 302,
+    "xRankOnly": 94,
+    "recoveryBefore": 157,
+    "recoveredPosts": 20,
+    "recoveryPending": 137
+  }
 }
