@@ -3,10 +3,6 @@ on:
   schedule:
     - cron: '0 23 * * *' # 08:00 Asia/Tokyo; GitHub may delay scheduled runs.
   workflow_dispatch:
-  # One verification after this quality update, with no paid search.
-  push:
-    branches: [main]
-    paths: ['collector/test_quality.py']
 
 permissions:
   contents: write
@@ -33,11 +29,7 @@ jobs:
         run: |
           python -X utf8 -m unittest discover -s collector
           python -X utf8 collector/collect.py --validate-only
-      - name: Recheck direct sources with the same-day search cache
-        if: github.event_name == 'push'
-        run: python -X utf8 collector/run.py --reuse-discovery
       - name: Collect, deduplicate and validate
-        if: github.event_name != 'push'
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           PYTHONUTF8: '1'
