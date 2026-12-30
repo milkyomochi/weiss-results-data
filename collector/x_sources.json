@@ -566,7 +566,7 @@
           ]
         }
       ],
-      "lastCheckedAt": "2026-11-18T03:58:15+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:21+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -1146,7 +1146,7 @@
       "url": "https://x.com/kizunahi_ijanai/status/2095346287252308059",
       "discoveredAt": "2026-09-16T00:46:07+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-11-18T03:58:10+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:16+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1397,7 +1397,7 @@
       "url": "https://x.com/kizunahi_ijanai/status/2099335471369519603",
       "discoveredAt": "2026-09-21T23:03:27+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-08T07:59:30+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:14+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1461,7 +1461,7 @@
       "event": "第29回 キズナ杯",
       "eventDate": "2026-09-20",
       "contextSourceUrl": "https://note.com/ws_final/n/n22926cf66697",
-      "lastCheckedAt": "2026-12-05T03:59:40+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:03+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -1471,7 +1471,7 @@
       "event": "第29回 キズナ杯",
       "eventDate": "2026-09-20",
       "contextSourceUrl": "https://note.com/ws_final/n/n22926cf66697",
-      "lastCheckedAt": "2026-12-05T03:59:43+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:06+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -1481,7 +1481,7 @@
       "event": "第29回 キズナ杯",
       "eventDate": "2026-09-20",
       "contextSourceUrl": "https://note.com/ws_final/n/n22926cf66697",
-      "lastCheckedAt": "2026-12-05T03:59:45+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:09+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -1522,7 +1522,7 @@
       "url": "https://x.com/kizunahi_ijanai/status/2099710782728786130",
       "discoveredAt": "2026-09-22T12:39:31+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-05T03:59:47+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:11+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1534,7 +1534,7 @@
     {
       "url": "https://x.com/neokokufu/status/2102242964030562398",
       "discoveredAt": "2026-09-22T12:39:31+00:00",
-      "lastCheckedAt": "2026-10-14T23:16:46+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:28+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -1760,7 +1760,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-09-22T12:40:08+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%82%AD%E3%82%BA%E3%83%8A%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-11-15T02:18:01+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:19+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -1884,7 +1884,7 @@
     {
       "url": "https://x.com/neokokufu/status/2099665323649847513",
       "discoveredAt": "2026-09-22T23:03:11+00:00",
-      "lastCheckedAt": "2026-10-14T23:16:50+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:28+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -2470,7 +2470,7 @@
     {
       "url": "https://x.com/neokokufu/status/2104734997521543286",
       "discoveredAt": "2026-09-30T23:03:19+00:00",
-      "lastCheckedAt": "2026-10-16T00:55:53+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:29+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -4488,7 +4488,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-10-29T02:00:36+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:29+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:26+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4519,7 +4519,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-10-30T02:16:46+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:24+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:24+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4583,7 +4583,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-10-31T01:56:38+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:23+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:22+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4636,7 +4636,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-01T01:39:07+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:19+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:19+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4818,7 +4818,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-03T03:47:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-09T07:21:57+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:25+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4842,7 +4842,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-04T02:50:09+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-03T21:55:52+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:23+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -4900,7 +4900,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-05T02:58:16+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-03T21:55:47+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:21+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5027,7 +5027,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-06T02:58:03+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-04T11:23:22+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:18+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5154,7 +5154,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-07T02:27:32+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-06T03:38:53+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:14+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5162,7 +5162,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-07T02:27:32+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-06T03:38:56+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:17+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5170,7 +5170,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-07T02:27:32+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:25+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:16+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5304,7 +5304,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-08T01:57:14+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-11T11:53:42+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:24+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5312,7 +5312,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-08T01:57:14+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-11T11:53:46+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:26+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5320,7 +5320,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-08T01:57:14+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:21+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:13+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5392,21 +5392,21 @@
       "url": "https://x.com/fukufuku_ws/status/2119268021114130683",
       "discoveredAt": "2026-11-09T02:13:03+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-11T11:53:37+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:22+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
       "url": "https://x.com/fukufuku_ws/status/2119373887448465650",
       "discoveredAt": "2026-11-09T02:13:03+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-10T10:59:09+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:17+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/fukufuku_ws/status/2119384440883294661",
       "discoveredAt": "2026-11-09T02:13:03+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-19T01:48:08+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:15+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5462,7 +5462,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-09T02:13:37+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-10T10:59:12+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:20+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5478,7 +5478,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-09T02:13:37+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-17T02:57:28+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:05+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5486,7 +5486,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-09T02:13:37+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-18T01:53:45+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:08+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5494,7 +5494,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-09T02:13:37+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-08T07:59:17+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:11+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5582,7 +5582,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-10T04:26:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-17T02:57:30+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:12+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5590,7 +5590,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-10T04:26:00+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=SSSS%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-17T02:57:24+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:03+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5644,7 +5644,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-11T02:23:13+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-17T02:57:26+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:09+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5660,7 +5660,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-12T03:29:57+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-17T02:57:23+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:07+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5729,7 +5729,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-13T03:02:10+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-17T02:57:18+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:04+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5737,7 +5737,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-13T03:02:10+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-19T01:48:04+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:12+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5786,19 +5786,19 @@
     {
       "url": "https://x.com/TSUTAYA_Card_ks/status/2121185636728357331",
       "discoveredAt": "2026-11-14T02:48:16+00:00",
-      "lastCheckedAt": "2026-11-28T04:26:47+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:35+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/JTC_Honatsugi/status/2121192229318668624",
       "discoveredAt": "2026-11-14T02:48:16+00:00",
-      "lastCheckedAt": "2026-11-28T04:26:47+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:36+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/JTC_hachioji/status/2121218744047611911",
       "discoveredAt": "2026-11-14T02:48:16+00:00",
-      "lastCheckedAt": "2026-11-28T04:26:45+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:37+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -5813,7 +5813,7 @@
       "url": "https://x.com/fukufuku_ws/status/2121558778352955511",
       "discoveredAt": "2026-11-15T02:16:20+00:00",
       "eventKind": "cs",
-      "lastCheckedAt": "2026-12-19T01:47:55+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:07+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5839,7 +5839,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-15T02:16:57+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E3%81%B5%E3%82%89%E3%82%81%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-13T09:53:26+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:02+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5847,7 +5847,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-15T02:16:57+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-18T01:53:44+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:05+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -5855,7 +5855,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-15T02:16:57+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-19T01:47:59+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:10+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6024,7 +6024,7 @@
       "eventKind": "cs",
       "discoveredAt": "2026-11-16T02:29:31+00:00",
       "discoveredVia": "https://search.yahoo.co.jp/realtime/search?p=%E7%A6%8F%E7%A6%8F%E6%9D%AF&ei=UTF-8",
-      "lastCheckedAt": "2026-12-18T01:53:40+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:02+00:00",
       "lastCheckOutcome": "no_result"
     },
     {
@@ -6137,7 +6137,7 @@
     },
     {
       "url": "https://x.com/toyama_bm/status/2121918267162018230",
-      "lastCheckedAt": "2026-12-30T08:24:54+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:30+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -6196,7 +6196,7 @@
     {
       "url": "https://x.com/neokokufu/status/2122566325101097445",
       "discoveredAt": "2026-11-18T03:56:39+00:00",
-      "lastCheckedAt": "2026-12-08T07:59:46+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:29+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -6337,37 +6337,37 @@
     },
     {
       "url": "https://x.com/batoloco_knzw/status/2120104475323175194",
-      "lastCheckedAt": "2026-11-28T04:26:53+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:31+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/cardon_tcg/status/2120126384890945597",
-      "lastCheckedAt": "2026-11-28T04:26:53+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:31+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/hbst_meieki/status/2120470271694184680",
-      "lastCheckedAt": "2026-11-28T04:26:52+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:32+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/cardua0218/status/2120833546655019484",
-      "lastCheckedAt": "2026-11-28T04:26:51+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:33+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/ds_ikebukur0/status/2120843746963017794",
-      "lastCheckedAt": "2026-11-28T04:26:50+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:33+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/GIRAFULL_Namba/status/2120845099538288927",
-      "lastCheckedAt": "2026-11-28T04:26:50+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:34+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/mito_labo/status/2121143174836170756",
-      "lastCheckedAt": "2026-11-28T04:26:49+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:35+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -6382,7 +6382,7 @@
     },
     {
       "url": "https://x.com/planet_saijyou/status/2121210485412598162",
-      "lastCheckedAt": "2026-11-28T04:26:46+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:36+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -6398,12 +6398,12 @@
     },
     {
       "url": "https://x.com/torepla_okazaki/status/2121577803711959460",
-      "lastCheckedAt": "2026-11-27T04:41:07+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:38+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
       "url": "https://x.com/ws_changwon/status/2121585592639291770",
-      "lastCheckedAt": "2026-11-27T04:41:06+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:38+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -6413,7 +6413,7 @@
     },
     {
       "url": "https://x.com/Card_Paradise/status/2121866590807634065",
-      "lastCheckedAt": "2026-11-27T04:41:05+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:39+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
@@ -8234,7 +8234,7 @@
     },
     {
       "url": "https://x.com/ButterBeer_TCG/status/2129957593682743573",
-      "lastCheckedAt": "2026-12-21T01:43:44+00:00",
+      "lastCheckedAt": "2026-12-30T08:32:27+00:00",
       "lastCheckOutcome": "parsed"
     },
     {
