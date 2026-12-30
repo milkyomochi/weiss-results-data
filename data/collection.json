@@ -1,6 +1,6 @@
 {
-  "lastRun": "2026-12-30T08:25:03+00:00",
-  "lastAdded": 20,
+  "lastRun": "2026-12-30T08:32:39+00:00",
+  "lastAdded": 14,
   "schedule": {
     "enabled": true,
     "label": "毎朝8時ごろ（GitHub Actions）",
@@ -12,7 +12,7 @@
       "name": "WS公式",
       "url": "https://ws-tcg.com/deckrecipe/recipe_prize/",
       "status": "ok",
-      "checkedAt": "2026-12-30T08:23:24+00:00",
+      "checkedAt": "2026-12-30T08:31:29+00:00",
       "count": 215,
       "message": "公式15ページを確認し、215件の入賞情報を取得。",
       "attempted": 15,
@@ -23,7 +23,7 @@
       "name": "しろくろ速報",
       "url": "https://ws4696.xyz/category/deck/feed/",
       "status": "ok",
-      "checkedAt": "2026-12-30T08:24:04+00:00",
+      "checkedAt": "2026-12-30T08:31:47+00:00",
       "count": 18,
       "message": "6ページ中6ページを確認。順位の対応が不明な投稿と対象外の記事は除外（42記事）。",
       "attempted": 6,
@@ -34,9 +34,9 @@
       "name": "CS主催者（X）",
       "url": "https://x.com/",
       "status": "ok",
-      "checkedAt": "2026-12-30T08:24:20+00:00",
-      "count": 9,
-      "message": "CS主催者の公開投稿を40件確認し、9件の結果を取得。対応が曖昧な投稿等は37件除外。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-12-27。コギナゴカップの確認済み結果の最新公開日：2026-11-29。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
+      "checkedAt": "2026-12-30T08:32:01+00:00",
+      "count": 15,
+      "message": "CS主催者の公開投稿を40件確認し、15件の結果を取得。対応が曖昧な投稿等は35件除外。優先確認：ふらめ杯・福福杯・コギナゴカップ・SSSS杯・キズナ杯。ふらめ杯の確認済み結果の最新公開日：2026-09-12。福福杯の確認済み結果の最新公開日：2026-12-27。コギナゴカップの確認済み結果の最新公開日：2026-11-29。SSSS杯の確認済み結果の最新公開日：2026-09-13。キズナ杯の確認済み結果の最新公開日：2026-09-20。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
       "attempted": 40,
       "failed": 0
     },
@@ -45,9 +45,9 @@
       "name": "X（公開投稿）",
       "url": "https://x.com/",
       "status": "ok",
-      "checkedAt": "2026-12-30T08:24:48+00:00",
-      "count": 20,
-      "message": "公開投稿を20件確認し、20件の結果を取得。未掲載候補20件を再確認。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
+      "checkedAt": "2026-12-30T08:32:27+00:00",
+      "count": 29,
+      "message": "公開投稿を20件確認し、29件の結果を取得。未掲載候補14件を再確認。検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。",
       "attempted": 20,
       "failed": 0
     },
@@ -230,7 +230,7 @@
       "id": "cs_discovery",
       "name": "CS投稿URLの補助収集",
       "url": "https://search.yahoo.co.jp/realtime",
-      "checkedAt": "2026-12-30T08:23:09+00:00",
+      "checkedAt": "2026-12-30T08:31:19+00:00",
       "status": "ok",
       "count": 0,
       "requests": 9,
@@ -332,12 +332,12 @@
   "migrationComplete": true,
   "manualUpdateUrl": "https://github.com/milkyomochi/weiss-results-data/actions/workflows/collect.yml",
   "runStatus": "ok",
-  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/52711117845",
+  "runUrl": "https://github.com/milkyomochi/weiss-results-data/actions/runs/52712362546",
   "freshness": {
     "latestResultPublishedAt": "2026-12-29",
     "latestArticlePublishedAt": "2026-12-20",
-    "recentAdded": 1,
-    "historicalAdded": 19,
+    "recentAdded": 0,
+    "historicalAdded": 14,
     "daysSinceLatest": 1
   },
   "reviewHistory": [
@@ -371,12 +371,13 @@
   ],
   "blockingSources": [],
   "quality": {
-    "records": 1075,
+    "records": 1089,
     "aliases": 9,
     "images": 302,
-    "xRankOnly": 94,
-    "recoveryBefore": 157,
-    "recoveredPosts": 20,
-    "recoveryPending": 137
+    "pendingCorrections": 0,
+    "xRankOnly": 97,
+    "recoveryBefore": 137,
+    "recoveredPosts": 14,
+    "recoveryPending": 123
   }
 }
