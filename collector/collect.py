@@ -417,9 +417,14 @@ def parse_x_single(payload,url,hint=None):
             if field[1]=="使用タイトル":title=title or value
             else:deck=deck or value
     if not title and deck in ALIASES:title=title_name(deck)
-    player=(match(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*[「『【]([^」』】]{1,50})[」』】]\s*(?:さん|様|選手)",text)
+    described=re.search(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*([^。、\n]{1,40}?)を(?:使用された|使用した|使った)\s*([^。、\n]{1,30}?)(?:さん|様|選手)",text)
+    if described:
+        deck=deck or described[1].strip(" 「」『』")
+        if not title and deck in ALIASES:title=title_name(deck)
+    player=((described[2].strip(" 「」『』") if described else None)
+            or match(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*[「『【]([^」』】]{1,50})[」』】]\s*(?:さん|様|選手)",text)
             or hint.get("player")
-            or match(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*([^\s:「」『』【】、。]{1,30}?)(?:さん|様|選手)(?=[です、。!🎉\s]|$)",text))
+            or match(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*((?![^\s。]*を(?:使用|使))[^\s:「」『』【】、。]{1,30}?)(?:さん|様|選手)(?=[です、。!🎉\s]|$)",text))
     related=list(hint.get("relatedSources") or [])
     if hint.get("sourceUrl") and canonical(hint["sourceUrl"])!=url:
         related.append(dict(url=hint["sourceUrl"],name=hint["sourceName"],publishedAt=hint.get("publishedAt")))
@@ -441,10 +446,13 @@ def known_cs(event):
     config=json.loads((ROOT/"collector/x_sources.json").read_text())
     return any(o["name"] in (event or "") for o in config.get("csOrganizers",[]))
 
-def ranked_entries(lines):
+def ranked_entries(lines, title_first=False):
     """Parse explicitly separated placing blocks; never assign a headline to all decks."""
     blocks=[];current=None
     for line in lines:
+        if re.match(r"^(?:準決勝|予選|決勝トーナメント|ベスト32)",line):
+            current=None
+            continue
         # A result may put the placing after the numbered event, or announce a
         # quoted winning team in prose. Congratulatory lines are not new blocks.
         event=named_event(line)
@@ -487,14 +495,48 @@ def ranked_entries(lines):
         player=None;deck=None;title=None
         for line in body:
             m=re.match(r"^(.{1,50}?)(?:選手|さん|様)\s*(?:[「『【(]([^」』】)]+)[」』】)])?$",line)
-            if not m:m=re.fullmatch(r"([^()]{1,50})\(([^()]+)\)",line)
+            if not m:
+                m=re.fullmatch(r"([^()]{1,50})\(([^()]+)\)",line)
+                if m and title_first:
+                    player=clean(m[2]);title=title_name(m[1]);continue
             if m:player=clean(m[1]);title=title_name(m[2]) if m[2] else title
             d=match(r"^使用(?:(?:タイトル|デッキ(?:名)?)\s*:?|:|\s+)\s*(.+?)(?=\s*(?:#|pic\.twitter|https://)|$)",line)
             if d:
                 if line.startswith("使用タイトル"):title=title_name(d)
                 else:deck=d
-        if player and (deck or title):entries.append(dict(placement=rank,player=player,deck=deck,title=title))
+        if player and (deck or title) and not re.match(r"^(?:予選|戦績|\d+勝|\d+[-−]\d+)",title or ""):
+            entries.append(dict(placement=rank,player=player,deck=deck,title=title))
     return entries
+
+def coded_podium(text):
+    """These podiums contain series codes and triggers, with no player names."""
+    before_semis=re.split(r"準決勝|ベスト4",text,maxsplit=1)[0]
+    pairs=re.findall(r"(準優勝|(?<!準)優勝)\s*[:・]?\s*([A-Z0-9]{2,8})\s+([^\s()]{2,25})\s*\(予選\s*\d+\s*[-−]\s*\d+\)",before_semis)
+    if len(pairs)!=2 or {rank for rank,_,_ in pairs}!={"優勝","準優勝"}:return []
+    return [dict(placement=rank,player=None,title=code,deck=deck) for rank,code,deck in pairs]
+
+def legacy_problem(row):
+    if row.get("sourceName")!="X":return None
+    url=origin(row)
+    if url.startswith("https://x.com/neokokufu/") and row.get("player") in {
+            "ガルパン","フリーレン","NIKKE","東方","アサリ","ブラウンダスト","学マス","推しの子","GA","怪獣8号"}:
+        return "reversed"
+    if url.startswith("https://x.com/butterbeer_tcg/") and re.match(r"予選\d",row.get("title") or ""):
+        return "score"
+    if re.search(r"を(?:使用された|使用した|使った)",row.get("player") or ""):return "prose"
+    return None
+
+def verified_correction(old,new):
+    kind=legacy_problem(old)
+    if not kind or new.get("sourceName")!="X" or new.get("evidence")!="primary":return False
+    if origin(old)!=origin(new) or old["placement"]!=new["placement"]:return False
+    if not same_post(old["sourceUrl"],origin(old)) or not same_post(new["sourceUrl"],origin(old)):return False
+    if kind=="reversed":
+        return old["title"]==new.get("player") and title_name(old["player"])==new.get("title")
+    if kind=="score":
+        return not new.get("player") and bool(new.get("deck") and new.get("title") and new.get("entryKey"))
+    parts=re.split(r"を(?:使用された|使用した|使った)",old["player"],maxsplit=1)
+    return parts==[new.get("deck"),new.get("player")]
 
 def parse_x(payload,url,hint=None):
     hint=hint or {};url=post_url(url)
@@ -515,7 +557,11 @@ def parse_x(payload,url,hint=None):
     reviewed_context=hint.get("game")=="ws" and event and context and safe_url(context)
     if not re.search(r"ヴァイス|(?<![A-Za-z])WS(?![A-Za-z])",text,re.I) and not reviewed_context:return []
     if other_game(text) or announcement(text):return []
-    entries=ranked_entries(lines)
+    account=urllib.parse.urlsplit(url).path.split("/")[1].lower()
+    if account=="butterbeer_tcg" and "予選" in text:
+        entries=coded_podium(text)
+    else:
+        entries=ranked_entries(lines,title_first=account=="neokokufu")
     if not entries:return []
     published=None
     for a in quotes[0].find("a"):
@@ -534,12 +580,13 @@ def parse_x(payload,url,hint=None):
         if context and context!=url and not any(s["url"]==context for s in related):
             related.append(dict(url=context,name="大会・返信元の確認資料",publishedAt=None))
         notes="Xの公開投稿本文で順位・選手・使用デッキの対応を確認。公開日は元投稿の表示日付。"
+        if not e.get("player"):notes="元投稿の順位とデッキ表記を記録。選手名の記載はなく、括弧内の予選成績は除外。"
         if e.get("role") or e.get("team"):notes+="成績はチーム順位。各選手の掲載デッキを1件として記録。"
         if e.get("title"):notes+="使用タイトルの略称は投稿表記を保持（既存の表記統一を除く）。"
         if context:notes+="大会名・競技は関連する主催者の発表も参照。"
         event_date=hint.get("eventDate")
         if not event_date:notes+="開催日は未確認。"
-        entry_key="|".join([e["placement"],e.get("role") or "",e["player"],h.get("deckSlot") or ""])
+        entry_key="|".join([e["placement"],e.get("role") or "",e.get("player") or "",h.get("deckSlot") or ""])
         rows.append(blank(event=event,eventKind="cs" if is_cs else None,eventDate=event_date,publishedAt=published,
             category=cat,categoryReason=reason,placement=e["placement"],player=e["player"],role=e.get("role"),team=e.get("team"),
             title=e.get("title") or h.get("title"),deck=e.get("deck") or h.get("deck"),organizer=author,format=h.get("format") or hint.get("format"),
@@ -651,6 +698,17 @@ def collect_x(fetch,source,pages,old):
     results=[];failures=0;skipped=0;attempts=0;rechecked=0
     cs_mode=source["id"]=="cs"
     ordered=x_queue(discovery,hints,rejected,cs_mode)
+    # Re-read entries affected by known parser bugs once, within the usual cap.
+    repairs=set()
+    if not cs_mode:
+        entries=unique_posts(discovery)
+        for key,rows in hints.items():
+            if key not in entries or key in rejected or not any(map(legacy_problem,rows)):continue
+            entry=entries[key]
+            if entry.get("lastCheckOutcome")!="parsed" and not due_posts({key:entry}):continue
+            repairs.add(key)
+        ordered=[(canonical(entries[k]["url"]),entries[k]) for k in sorted(repairs)]+[
+                 pair for pair in ordered if pair[0].lower() not in repairs]
     audit=[]
     for url,entry in ordered:
         if not re.fullmatch(r"https://x.com/[A-Za-z0-9_]+/status/\d+",url):continue
@@ -658,7 +716,7 @@ def collect_x(fetch,source,pages,old):
         hint={**(existing[0] if existing else {}),**{k:v for k,v in entry.items() if k!="url"}}
         if existing:hint["entries"]=merge_entry_hints(existing,entry.get("entries",[]))
         checked=[r.get("xCheckedAt") for r in existing]
-        if checked and all(t and (datetime.now(timezone.utc)-datetime.fromisoformat(t)).total_seconds()<7*86400 for t in checked):continue
+        if url.lower() not in repairs and checked and all(t and (datetime.now(timezone.utc)-datetime.fromisoformat(t)).total_seconds()<7*86400 for t in checked):continue
         if attempts >= (40 if cs_mode else 20):break
         attempts+=1
         recovering=not existing and needs_recovery(entry)
@@ -669,6 +727,11 @@ def collect_x(fetch,source,pages,old):
             endpoint="https://publish.twitter.com/oembed?"+urllib.parse.urlencode(dict(url=url,omit_script="true",dnt="true"))
             payload=json.loads(fetch.raw(endpoint))
             found=parse_x(payload,url,hint)
+            if url.lower() in repairs:
+                issues=[r for r in existing if legacy_problem(r)]
+                if any(sum(verified_correction(r,n) for n in found)!=1 for r in issues):
+                    raise ValueError("訂正対象の投稿と順位を再確認できませんでした")
+                print(f"  Verified corrections: {len(issues)}",flush=True)
             outcome="parsed" if found else "no_result"
             if found:results.extend(found)
             else:skipped+=1
@@ -756,6 +819,11 @@ def merge(previous,incoming):
     out={r["id"]:r for r in previous}
     for r in incoming:
         validate(r);existing=out.get(r["id"])
+        if r.get("sourceName")=="X" and r.get("evidence")=="primary":
+            fixes=[v for v in out.values() if v["sourceUrl"].lower()==r["sourceUrl"].lower() and verified_correction(v,r)]
+            if len(fixes)==1:
+                existing={**fixes[0],"player":r.get("player"),"entryKey":r.get("entryKey")}
+                r={**r,"id":existing["id"]}
         target=APPROVED.get(r["id"])
         if target in out:
             # A replay of an old recipe can still hash to its retired ID.
@@ -781,7 +849,10 @@ def merge(previous,incoming):
                 if len(candidates)==1:
                     existing=candidates[0];r={**r,"id":existing["id"]}
             matches=[v for v in out.values() if url.startswith("https://x.com/") and canonical(v.get("originalUrl") or v["sourceUrl"]).lower()==url.lower()]
-            entrant_matches=[v for v in matches if r.get("player") and v.get("player")==r["player"] and same_entry(v,r)]
+            entrant_matches=[v for v in matches if same_entry(v,r) and (
+                (r.get("player") and v.get("player")==r["player"]) or
+                (r.get("entryKey") and v.get("entryKey")==r["entryKey"] and not r.get("player") and not v.get("player")
+                 and v.get("title")==r.get("title") and v.get("deck")==r.get("deck")))]
             if len(entrant_matches)==1 and (r.get("entryKey") or entrant_matches[0].get("entryKey")):
                 existing=entrant_matches[0];r={**r,"id":existing["id"],"entryKey":existing.get("entryKey") or r.get("entryKey")}
             elif not r.get("entryKey") and any(v.get("entryKey") for v in matches):

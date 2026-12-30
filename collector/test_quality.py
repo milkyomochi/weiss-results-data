@@ -23,8 +23,8 @@ def row(**extra):
                                    player="A", sourceName="X", evidence="primary"), **extra})
 
 
-def parse(text, hint=None):
-    url = post(111)
+def parse(text, hint=None, account="Shop"):
+    url = post(111, account)
     html = f'<blockquote><p>{text}</p><a href="{url}">September 5, 2026</a></blockquote>'
     return collect.parse_x(dict(url=url, html=html), url, hint)
 
@@ -113,6 +113,46 @@ class IdentityTests(unittest.TestCase):
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_title_first_is_publisher_specific(self):
+        body="WS公認大会<br>優勝 ガルパン（A）<br>準優勝 東方（B）"
+        corrected=parse(body,account="NeoKokufu")
+        self.assertEqual([(r["player"],r["title"]) for r in corrected],[("A","ガルパン"),("B","東方")])
+        self.assertEqual(parse(body)[0]["player"],"ガルパン")
+        old=row(sourceUrl=post(111,"NeoKokufu"),player="ガルパン",title="A",entryKey="優勝||ガルパン|")
+        merged=collect.merge([old],corrected*2)
+        self.assertEqual(len(merged),2)
+        self.assertEqual(next(r for r in merged if r["id"]==old["id"])["player"],"A")
+        self.assertFalse(collect.verified_correction(old,{**corrected[0],"player":"C"}))
+
+    def test_qualification_scores_are_never_player_or_title(self):
+        body="WS非公認大会<br>優勝 ALL 8扉(予選5-1)<br>準優勝 IMS 4写4扉(予選5-1)<br>準決勝<br>STS 8宝(予選6-0)"
+        corrected=parse(body,account="ButterBeer_TCG")
+        self.assertEqual([(r["placement"],r["player"],r["title"],r["deck"]) for r in corrected],
+                         [("優勝",None,"ALL","8扉"),("準優勝",None,"IMS","4写4扉")])
+        self.assertFalse(parse(body))
+        self.assertFalse(collect.coded_podium("優勝 ALL 8扉(予選5-1) 準決勝 STS 8宝(予選6-0)"))
+
+    def test_no_duplicate_after_fixing_anonymous_deck(self):
+        old=row(sourceUrl=post(111,"ButterBeer_TCG"),player="STS 8宝",title="予選6-0",
+                placement="準優勝",entryKey="準優勝||STS 8宝|")
+        new=parse("WS非公認大会<br>優勝<br>ALL 8扉(予選5-1)<br>準優勝<br>IMS 4写4扉(予選5-1)",account="ButterBeer_TCG")[1]
+        result=collect.merge([old],[new,new])
+        self.assertEqual(len(result),1)
+        self.assertEqual((result[0]["id"],result[0]["player"],result[0]["title"]),(old["id"],None,"IMS"))
+        self.assertEqual(collect.merge(result,[new]),result)
+        self.assertFalse(collect.verified_correction(old,{**new,"placement":"優勝"}))
+
+    def test_split_descriptive_winner_from_deck(self):
+        old=row(player="ステラソラを使用されたA")
+        new=parse("WSショップ大会、本日の優勝はステラソラを使用されたAさんでした。",old)[0]
+        self.assertEqual((new["deck"],new["player"]),("ステラソラ","A"))
+        self.assertEqual(collect.merge([old],[new,new])[0]["id"],old["id"])
+        self.assertFalse(collect.verified_correction(old,{**new,"sourceUrl":post(222)}))
+
+    def test_semifinal_line_does_not_replace_runner_up(self):
+        entries=collect.ranked_entries(["準優勝","A(タイトルA)","準決勝","B(タイトルB)"])
+        self.assertEqual([(e["player"],e["title"]) for e in entries],[("A","タイトルA")])
+
     def test_other_games_and_prize_announcements(self):
         for text in ("WS大会 参加者募集中 優勝賞品:BOX", "WS大会 参加者10名 優勝者には賞品",
                      "WS大会 ヴァイスシュヴァルツ ロゼ 結果 優勝はAさん", "WSB大会 WS大会 結果 優勝はAさん",

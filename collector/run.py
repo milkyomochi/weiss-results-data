@@ -9,7 +9,7 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from discover import discover
 from cs_discover import discover_cs
-from collect import pending_recovery
+from collect import legacy_problem, pending_recovery
 from integrity import check_ids, ensure_existing_ids, origin
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,6 +60,7 @@ def quality_report(before_pending, config, data, rejected_urls):
     present = {origin(r) for r in rows}
     return dict(records=len(rows), aliases=len(data.get("idAliases", {})),
                 images=sum(len(r.get("images", [])) for r in rows),
+                pendingCorrections=sum(bool(legacy_problem(r)) for r in rows),
                 xRankOnly=sum(r.get("sourceName") == "X" and not any(r.get(k) for k in ("title","player","deck"))
                               for r in rows),
                 recoveryBefore=len(before_pending), recoveredPosts=len(before_pending & present),
