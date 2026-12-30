@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from discover import post_url
 
 ROOT = Path(__file__).resolve().parent.parent
 JST = ZoneInfo("Asia/Tokyo")
@@ -65,6 +66,11 @@ def canonical(url):
         if m:return "https://www.c-labo.jp/blog/"+m[1]+"/"
     return urllib.parse.urlunsplit(("https",host,p.path.rstrip("/")+"/","",""))
 def title_name(t):return ALIASES.get(clean(t),clean(t)) or None
+
+def same_post(value, url):
+    """Account casing can vary in oEmbed. Never relax the host or status ID."""
+    return (post_url(value or "") or "").lower() == url.lower()
+
 def key(record):
     url=canonical(record.get("originalUrl") or record["sourceUrl"])
     # The article headline is not an event id. X post identity survives reposts.
@@ -135,8 +141,22 @@ def deadline(signum, frame):
     raise TimeoutError("取得時間が上限を超えました")
 
 class Fetcher:
-    def __init__(self):self.robots={};self.requests=0
+    def __init__(self):self.robots={};self.requests=0;self.retries=0
     def raw(self,url):
+        # One retry for a transient read, capped across all adapters. Never
+        # retry a missing post or a rate limit, or exceed the 100-request cap.
+        try:
+            return self._read(url)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (408,500,502,503,504) or (exc.headers or {}).get("Retry-After"):
+                raise
+            if self.retries>=6:raise
+        except (urllib.error.URLError,TimeoutError,ConnectionError):
+            if self.retries>=6:raise
+        self.retries+=1
+        time.sleep(2)
+        return self._read(url)
+    def _read(self,url):
         if self.requests>=100:raise RuntimeError("収集上限に到達")
         self.requests+=1
         req=urllib.request.Request(url,headers={"User-Agent":AGENT,"Accept":"application/json,text/html,application/rss+xml,application/xml"})
@@ -252,7 +272,7 @@ def collect_official(fetch,source,pages,old):
             if not found:failures+=1
             results.extend(found)
         except Exception:failures+=1
-    return results,failures,f"公式{min(len(links),15)}ページを確認し、{len(results)}件の入賞情報を取得。"+(f"{failures}ページは取得・解析できませんでした。" if failures else "")
+    return results,failures,f"公式{min(len(links),15)}ページを確認し、{len(results)}件の入賞情報を取得。"+(f"{failures}ページは取得・解析できませんでした。" if failures else ""),min(len(links),15)
 
 def parse_labo(html,url):
     root=Tree(html).root
@@ -292,24 +312,32 @@ def collect_labo(fetch,source,pages,old):
             if not found:failures+=1
             results.extend(found)
         except Exception:failures+=1
-    return results,failures,"WSの店舗ブログ一覧を確認。"+(f"{len(links)}件の結果記事を検出。" if links else "一覧内に新しい結果記事はありませんでした。")
+    return results,failures,"WSの店舗ブログ一覧を確認。"+(f"{len(links)}件の結果記事を検出。" if links else "一覧内に新しい結果記事はありませんでした。"),min(len(links),12)
 
 def collect_feed(fetch,source,pages,old):
-    records=[];skipped=0;failures=0
+    records=[];skipped=0;failed_pages=[]
     for page in range(1,pages+1):
         url=source["url"]+("?paged="+str(page) if page>1 else "")
-        try:items=ET.fromstring(fetch.get(url)).findall("./channel/item")
-        except Exception:
+        try:
+            channel=ET.fromstring(fetch.get(url)).find("./channel")
+            if channel is None:raise ET.ParseError("Missing RSS channel")
+            items=channel.findall("item")
+        except (OSError,ET.ParseError) as exc:
             if page==1:raise
-            failures+=1;break
+            failed_pages.append(page)
+            code=getattr(exc,"code",None)
+            print(f"  RSS page {page}: {type(exc).__name__} {code or ''}",flush=True)
+            # An individual malformed page must not hide all older results.
+            if code in (401,403,404,410,429) or (len(failed_pages)>1 and failed_pages[-2]==page-1):break
+            continue
         if not items:break
         for item in items:
             queue_repost_x(item)
             parsed=parse_repost(item);records.extend(parsed)
             if not parsed:skipped+=1
-    message=f"最新{page}ページを確認。順位の対応が不明な投稿と対象外の記事は除外（{skipped}記事）。"
-    if failures:message+="一部ページの取得に失敗。"
-    return records,failures,message
+    message=f"{page}ページ中{page-len(failed_pages)}ページを確認。順位の対応が不明な投稿と対象外の記事は除外（{skipped}記事）。"
+    if failed_pages:message+="取得失敗ページ："+"、".join(map(str,failed_pages))+"。"
+    return records,len(failed_pages),message,page
 
 def queue_repost_x(item):
     """Keep source discovery even when a multi-placing article cannot be parsed."""
@@ -321,7 +349,7 @@ def queue_repost_x(item):
     urls=[canonical(a.attrs["href"]) for a in quotes[0].find("a") if re.match(r"https://(?:x|twitter)\.com/[^/]+/status/\d+",a.attrs.get("href",""))]
     if not urls:return
     path=ROOT/"collector/x_sources.json";config=json.loads(path.read_text())
-    if any(canonical(p["url"])==urls[0] for p in config.get("posts",[])):return
+    if any(same_post(p["url"],urls[0]) for p in config.get("posts",[])):return
     entry=dict(url=urls[0])
     text=heading+" "+quotes[0].text()
     if re.search(r"(?<![A-Za-z_])CS(?![A-Za-z_])",text,re.I) or any(o["name"] in text for o in config.get("csOrganizers",[])):entry["eventKind"]="cs"
@@ -332,7 +360,7 @@ def queue_repost_x(item):
 def parse_x_single(payload,url,hint=None):
     hint=hint or {};url=canonical(url)
     if not re.fullmatch(r"https://x.com/[A-Za-z0-9_]+/status/\d+",url):raise ValueError("Invalid X post URL")
-    if canonical(payload.get("url",""))!=url:raise ValueError("X response does not match post")
+    if not same_post(payload.get("url"),url):raise ValueError("X response does not match post")
     root=Tree(payload.get("html","")).root
     quotes=root.find("blockquote")
     if len(quotes)!=1:return []
@@ -346,7 +374,7 @@ def parse_x_single(payload,url,hint=None):
     published=None
     for a in quotes[0].find("a"):
         href=a.attrs.get("href","")
-        if re.match(r"https://(?:x|twitter)\.com/[^/]+/status/\d+",href) and canonical(href)==url:
+        if same_post(href,url):
             try:published=datetime.strptime(a.text(),"%B %d, %Y").date().isoformat()
             except ValueError:pass
     if not published:return []
@@ -443,7 +471,7 @@ def ranked_entries(lines):
 
 def parse_x(payload,url,hint=None):
     hint=hint or {};url=canonical(url)
-    if canonical(payload.get("url",""))!=url:raise ValueError("X response does not match post")
+    if not same_post(payload.get("url"),url):raise ValueError("X response does not match post")
     root=Tree(payload.get("html","")).root;quotes=root.find("blockquote")
     if len(quotes)!=1 or len(quotes[0].find("p"))!=1:return []
     paragraph=quotes[0].find("p")[0]
@@ -464,7 +492,7 @@ def parse_x(payload,url,hint=None):
     published=None
     for a in quotes[0].find("a"):
         href=a.attrs.get("href","")
-        if re.match(r"https://(?:x|twitter)\.com/[^/]+/status/\d+",href) and canonical(href)==url:
+        if same_post(href,url):
             try:published=datetime.strptime(a.text(),"%B %d, %Y").date().isoformat()
             except ValueError:pass
     if not published:return []
@@ -515,40 +543,77 @@ def due_posts(posts, now=None):
         if last:
             try:
                 age=(now-datetime.fromisoformat(last)).total_seconds()
-                cooldown=7*86400 if entry.get("lastCheckOutcome") in {"parsed","no_result","outside_window"} else 86400
+                cooldown=7*86400 if entry.get("lastCheckOutcome") in {"parsed","no_result","outside_window","unavailable"} else 86400
                 if age<cooldown:continue
             except (ValueError,TypeError):pass
         ready.append((url,entry))
     return sorted(ready,key=lambda pair:(bool(pair[1].get("lastCheckedAt")), -int(pair[0].rsplit("/",1)[-1]) if pair[0].rsplit("/",1)[-1].isdigit() else 0))
 
+def x_queue(discovery, hints, rejected, cs_mode):
+    """Check new links first, then recover parsed posts missing from published data."""
+    def priority(p):
+        return (bool(p.get("contextSourceUrl") or p.get("entries")),p.get("lastCheckedAt") or "")
+
+    unique={}
+    for entry in discovery.setdefault("posts",[]):
+        url=post_url(entry["url"])
+        if not url:continue
+        key=url.lower()
+        # Earlier searches sometimes queued a second casing of the same link.
+        # Prefer reviewed context, then the most recent check.
+        if key not in unique or priority(entry)>priority(unique[key]):
+            unique[key]=entry
+    for key,rows in hints.items():
+        if key not in unique:
+            entry={"url":rows[0].get("originalUrl") or rows[0]["sourceUrl"]}
+            discovery["posts"].append(entry)
+            unique[key]=entry
+    posts={};recovery=[]
+    for key,entry in unique.items():
+        existing=hints.get(key,[])
+        is_cs=entry.get("eventKind")=="cs" or any(r.get("eventKind")=="cs" for r in existing)
+        if is_cs!=cs_mode:continue
+        url=canonical(entry["url"])
+        if not existing and key in rejected:continue
+        # Search checkpoints survive aborted publications. Re-fetch the public
+        # body; a previous "parsed" marker alone is never evidence for a row.
+        if not existing and entry.get("lastCheckOutcome")=="parsed":
+            recovery.append((url,entry))
+        else:
+            posts[url]=entry
+    ready=due_posts(posts)
+    recovery.sort(key=lambda pair:pair[1].get("lastCheckedAt") or "",reverse=True)
+    unseen=[pair for pair in ready if not pair[1].get("lastCheckedAt")]
+    retries=[pair for pair in ready if pair[1].get("lastCheckedAt")]
+    ordered=[]
+    for batch in (unseen,recovery,retries):
+        ordered.extend(prioritize_posts(dict(batch),discovery.get("csOrganizers",[])) if cs_mode else batch)
+    return ordered
+
 def collect_x(fetch,source,pages,old):
     discovery=json.loads((ROOT/"collector/x_sources.json").read_text())
     hints={}
     for r in old:
-        url=r.get("originalUrl") or r["sourceUrl"]
-        if re.fullmatch(r"https://x.com/[A-Za-z0-9_]+/status/\d+",url):hints.setdefault(url,[]).append(r)
-    posts={canonical(p["url"]):p for p in reversed(discovery.get("posts",[]))}
-    for url in hints:posts.setdefault(url,{"url":url})
-    results=[];failures=0;skipped=0;attempts=0
+        url=post_url(r.get("originalUrl") or r["sourceUrl"])
+        if url:hints.setdefault(url.lower(),[]).append(r)
+    reviewed_path=ROOT/"data/reviewed.json"
+    reviewed=json.loads(reviewed_path.read_text()) if reviewed_path.exists() else {}
+    rejected={(r.get("originalUrl") or r.get("sourceUrl","")).lower() for r in reviewed.get("rejectedResults",[])}
+    results=[];failures=0;skipped=0;attempts=0;rechecked=0
     cs_mode=source["id"]=="cs"
-    ready=due_posts(posts)
-    # Preserve unseen-before-retry ordering across the organizer round-robin.
-    ordered=[]
-    for unseen in (True,False):
-        batch=dict((u,e) for u,e in ready if (not e.get("lastCheckedAt"))==unseen)
-        ordered.extend(prioritize_posts(batch,discovery.get("csOrganizers",[])) if cs_mode else batch.items())
+    ordered=x_queue(discovery,hints,rejected,cs_mode)
     audit=[]
     for url,entry in ordered:
         if not re.fullmatch(r"https://x.com/[A-Za-z0-9_]+/status/\d+",url):continue
-        existing=hints.get(url,[])
-        is_cs=entry.get("eventKind")=="cs" or any(r.get("eventKind")=="cs" for r in existing)
-        if is_cs!=cs_mode:continue
+        existing=hints.get(url.lower(),[])
         hint={**(existing[0] if existing else {}),**{k:v for k,v in entry.items() if k!="url"}}
         if existing:hint["entries"]=merge_entry_hints(existing,entry.get("entries",[]))
         checked=[r.get("xCheckedAt") for r in existing]
         if checked and all(t and (datetime.now(timezone.utc)-datetime.fromisoformat(t)).total_seconds()<7*86400 for t in checked):continue
         if attempts >= (40 if cs_mode else 20):break
         attempts+=1
+        recovering=not existing and entry.get("lastCheckOutcome")=="parsed"
+        if recovering:rechecked+=1
         outcome="error";found=[];http_status=None
         try:
             # Use X's official public embed API; no login/session scraping.
@@ -562,18 +627,20 @@ def collect_x(fetch,source,pages,old):
         except urllib.error.HTTPError as e:
             failures+=1
             http_status=e.code
+            if e.code in (404,410):outcome="unavailable"
             print(f"  X {attempts}: HTTP {e.code}",flush=True)
         except Exception as e:
             failures+=1
             print(f"  X {attempts}: {type(e).__name__}: {str(e)[:120]}",flush=True)
         entry.update(lastCheckedAt=utcnow(),lastCheckOutcome=outcome)
-        audit.append(dict(url=url,outcome=outcome,records=len(found),httpStatus=http_status))
+        audit.append(dict(url=url,outcome=outcome,records=len(found),httpStatus=http_status,recovery=recovering))
         if http_status==429:break
         time.sleep(.5)
     # Existing queue objects are updated in place. Preserve candidates added by the feed.
     write_json(ROOT/"collector/x_sources.json",discovery)
     write_json(ROOT/(".x-audit-"+source["id"]+".json"),audit)
     message=("CS主催者の" if cs_mode else "")+f"公開投稿を{attempts}件確認し、{len(results)}件の結果を取得。"
+    if rechecked:message+=f"未掲載候補{rechecked}件を再確認。"
     if skipped:message+=f"対応が曖昧な投稿等は{skipped}件除外。"
     if failures:message+=f"{failures}件は取得できませんでした。"
     if cs_mode:
@@ -590,7 +657,7 @@ def collect_x(fetch,source,pages,old):
         # Historical alternate-page errors are evidence history, not this run's failures.
         write_json(ROOT/"collector/x_sources.json",discovery)
     message+="検索・紹介記事で見つかった投稿が対象で、全投稿は網羅しません。"
-    return results,failures,message
+    return results,failures,message,attempts
 
 def merge_entry_hints(existing,reviewed):
     by_entrant={(r.get("placement"),r.get("role"),r.get("player")):r for r in existing}
@@ -640,7 +707,7 @@ def merge(previous,incoming):
                 candidates=[v for v in out.values() if canonical(v.get("originalUrl") or v["sourceUrl"])==url and v.get("event")==r.get("event") and v.get("player")==r["player"] and v.get("placement")==r["placement"] and (not v.get("title") or not r.get("title") or v["title"]==r["title"])]
                 if len(candidates)==1:
                     existing=candidates[0];r={**r,"id":existing["id"]}
-            matches=[v for v in out.values() if url.startswith("https://x.com/") and canonical(v.get("originalUrl") or v["sourceUrl"])==url]
+            matches=[v for v in out.values() if url.startswith("https://x.com/") and canonical(v.get("originalUrl") or v["sourceUrl"]).lower()==url.lower()]
             entrant_matches=[v for v in matches if v.get("placement")==r.get("placement") and v.get("player")==r.get("player") and r.get("player") and v.get("role")==r.get("role")]
             if len(entrant_matches)==1 and (r.get("entryKey") or entrant_matches[0].get("entryKey")):
                 existing=entrant_matches[0];r={**r,"id":existing["id"],"entryKey":existing.get("entryKey") or r.get("entryKey")}
@@ -649,10 +716,16 @@ def merge(previous,incoming):
                 exact=[v for v in matches if v["placement"]==r["placement"] and r.get("title") and v.get("title")==r["title"] and (not r.get("player") or r["player"]==v.get("player"))]
                 if len(exact)==1:existing=exact[0];r={**r,"id":existing["id"]}
                 elif matches:continue
-            elif len(matches)==1 and not r.get("entryKey") and not matches[0].get("entryKey") and (not (r.get("title") or r.get("deck")) or not (matches[0].get("title") or matches[0].get("deck"))):
-                existing=matches[0]
-                if not (r.get("title") or r.get("deck")):r={**r,"id":existing["id"]}
-                else:del out[existing["id"]]
+            elif not r.get("entryKey"):
+                # Enrichment changes the computed key, not the identity of the
+                # published row. Match again on replay even after filling title.
+                compatible=[v for v in matches if not v.get("entryKey") and
+                            v["placement"]==r["placement"] and
+                            all(not v.get(k) or not r.get(k) or v[k]==r[k]
+                                for k in ("player","role","title","deck"))]
+                if len(compatible)==1:
+                    existing=compatible[0]
+                    r={**r,"id":existing["id"]}
         if existing:
             lower=weights[r["evidence"]]<weights[existing["evidence"]]
             merged=dict(existing) if lower else {**existing,**{k:v for k,v in r.items() if v is not None}}
@@ -704,10 +777,10 @@ def main():
             print("Checking "+source["id"],flush=True)
             stamp=utcnow()
             try:
-                found,errors,message={"repost_feed":collect_feed,"official":collect_official,"labo":collect_labo,"x":collect_x,"x_cs":collect_x}[source["adapter"]](fetch,source,opt.pages,merge(data["results"],incoming))
+                found,errors,message,attempted={"repost_feed":collect_feed,"official":collect_official,"labo":collect_labo,"x":collect_x,"x_cs":collect_x}[source["adapter"]](fetch,source,opt.pages,merge(data["results"],incoming))
                 print(f"  {len(found)} records; {errors} failed pages",flush=True)
                 incoming.extend(found)
-                statuses.append(dict(id=source["id"],name=source["name"],url=source["url"],status="partial" if errors else "ok",checkedAt=stamp,count=len(found),message=message))
+                statuses.append(dict(id=source["id"],name=source["name"],url=source["url"],status="partial" if errors else "ok",checkedAt=stamp,count=len(found),message=message,attempted=attempted,failed=errors))
             except Exception as e:
                 print("  "+str(e)[:100],flush=True)
                 statuses.append(dict(id=source["id"],name=source["name"],url=source["url"],status="error",checkedAt=stamp,count=0,message="取得できませんでした。既存の結果は保持しています。 "+str(e)[:100]))

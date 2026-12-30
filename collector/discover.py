@@ -64,7 +64,7 @@ def discover(config, key, search_fn=search, pause=time.sleep, checkpoint=lambda:
     if budget["dailyAttempts"] + planned > 26 or budget["monthlyAttempts"] + planned > 900:
         report.update(message="Tavilyの検索上限（日26回・月900回）により新規検索を見送りました。直接取得は継続します。", budget=dict(budget))
         return report
-    existing = {post_url(p["url"]) for p in config.get("posts", [])}
+    existing = {(post_url(p["url"]) or "").lower() for p in config.get("posts", [])}
     errors = []
     report["queries"] = []
     for organizer, queries in plans:
@@ -114,7 +114,7 @@ def discover(config, key, search_fn=search, pause=time.sleep, checkpoint=lambda:
                 organizer["lastDiscoveryOutcome"] = "candidates_found" if urls else "no_recent_result"
             # Do not clear old primary-source failures merely because search succeeded.
         for url in sorted(urls, key=lambda u: int(u.rsplit("/", 1)[1])):
-            if url in existing:
+            if url.lower() in existing:
                 continue
             entry = dict(url=url, discoveredAt=stamp)
             # Queue separately, but never infer game/event/date/player from search excerpts.
@@ -122,7 +122,7 @@ def discover(config, key, search_fn=search, pause=time.sleep, checkpoint=lambda:
             if account in organizers:
                 entry["eventKind"] = "cs"
             config.setdefault("posts", []).append(entry)
-            existing.add(url)
+            existing.add(url.lower())
             report["count"] += 1
         checkpoint()
     report.update(checkedAt=stamp, status="partial" if errors else "ok")

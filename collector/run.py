@@ -37,6 +37,33 @@ def freshness(before, after, now=None):
                 daysSinceLatest=(now.date()-datetime.fromisoformat(latest).date()).days if latest else None)
 
 
+def ensure_existing_ids(before, after, rejected):
+    missing = {r["id"] for r in before["results"]} - rejected - {r["id"] for r in after["results"]}
+    if missing:
+        sample = ", ".join(sorted(missing)[:5])
+        raise RuntimeError(f"Unexpected loss of {len(missing)} existing result IDs ({sample}); publication stopped")
+
+
+def blocking_sources(sources):
+    """Separate isolated misses from broken sources. Unknown failures fail closed."""
+    required = {"official", "reposts", "x", "cs", "discovery", "cs_discovery"}
+    blocking = required - {s["id"] for s in sources}
+    for source in sources:
+        status = source["status"]
+        if status == "ok":
+            continue
+        if status == "pending" and source["id"] == "discovery" and source.get("budget"):
+            # An intentional quota stop is visible in the report, not an outage.
+            continue
+        if status == "partial":
+            attempted = source.get("attempted", source.get("searches", source.get("requests", 0)))
+            failed = source.get("failed", len(source.get("errors", [])))
+            if 0 < failed * 2 < attempted:
+                continue
+        blocking.add(source["id"])
+    return sorted(blocking)
+
+
 def main():
     before = read("data/results.json")
     config = read("collector/x_sources.json")
@@ -56,15 +83,16 @@ def main():
     subprocess.run([sys.executable, "-X", "utf8", "collector/collect.py", "--validate-only"], cwd=ROOT, check=True)
     after = read("data/results.json")
     rejected = {r["id"] for r in read("data/reviewed.json").get("rejectedResults", [])}
-    if not ({r["id"] for r in before["results"]} - rejected).issubset({r["id"] for r in after["results"]}):
-        raise RuntimeError("Unexpected loss of existing result IDs; publication stopped")
+    ensure_existing_ids(before, after, rejected)
     state = read("data/collection.json")
     state["freshness"] = freshness(before,after)
     state["sources"] = [s for s in state["sources"] if s["id"] not in {"discovery", "cs_discovery"}] + [discovery, cs_discovery]
     state["schedule"] = dict(enabled=True, label="毎朝8時ごろ（GitHub Actions）", timezone="Asia/Tokyo")
     state["manualUpdateUrl"] = "https://github.com/milkyomochi/weiss-results-data/actions/workflows/collect.yml"
-    failures = [s["id"] for s in state["sources"] if s["status"] != "ok"]
+    blocking = blocking_sources(state["sources"])
+    failures = sorted(set(blocking) | {s["id"] for s in state["sources"] if s["status"] != "ok"})
     state["runStatus"] = "partial" if failures else "ok"
+    state["blockingSources"] = blocking
     state["migrationComplete"] = True  # Verified end-to-end; old Work schedule paused on 2026-09-16.
     state["runUrl"] = os.environ.get("GITHUB_SERVER_URL", "https://github.com") + "/" + os.environ.get("GITHUB_REPOSITORY", "milkyomochi/weiss-results-data") + "/actions/runs/" + os.environ.get("GITHUB_RUN_ID", "")
     write("data/collection.json", state)
@@ -75,7 +103,8 @@ def main():
     for name in ("results.json", "collection.json"):
         shutil.copyfile(ROOT / "data" / name, public / name)
     (public / "index.html").write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><title>WS入賞ウォッチ データ</title><h1>WS入賞ウォッチ データ</h1><p><a href="snapshot.json">最新データと収集状態</a></p><p>検索接続時: <a href="https://www.tavily.com/">Powered by Tavily</a></p></html>', encoding="utf-8")
-    write(".run-status.json", dict(status=state["runStatus"], failedSources=failures, discovery=discovery))
+    write(".run-status.json", dict(status=state["runStatus"], failedSources=failures,
+                                   blockingSources=blocking, discovery=discovery))
     print(json.dumps(dict(records=len(after["results"]), status=state["runStatus"], failedSources=failures, freshness=state["freshness"])))
 
 

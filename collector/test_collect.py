@@ -70,7 +70,13 @@ class Regressions(unittest.TestCase):
     def test_unlabelled_x_deck_is_enriched_without_duplicate(self):
         url='https://x.com/shop/status/123';base=blank(event='大会結果',placement='優勝',sourceUrl=url,sourceName='X',evidence='primary')
         article=blank(event='大会結果',placement='優勝',sourceUrl='https://ws4696.xyz/article/',sourceName='紹介記事',originalUrl=url,title='GA文庫')
-        rows=merge([base],[article]);self.assertEqual(len(rows),1);self.assertEqual(rows[0]['sourceName'],'X');self.assertEqual(rows[0]['title'],'GA文庫');self.assertEqual(rows[0]['id'],article['id']);self.assertEqual(len(merge(rows,[article])),1)
+        rows=merge([base],[article])
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['sourceName'],'X')
+        self.assertEqual(rows[0]['title'],'GA文庫')
+        self.assertEqual(rows[0]['id'],base['id'])
+        self.assertEqual(merge(rows,[article]),rows)
+        self.assertEqual(merge([article],[base])[0]['id'],article['id'])
     def test_x_response_must_match_requested_post_and_skip_ambiguous_results(self):
         url='https://x.com/shop/status/123'
         with self.assertRaises(ValueError):parse_x(dict(url='https://x.com/shop/status/456'),url)
