@@ -3,10 +3,6 @@ on:
   schedule:
     - cron: '0 23 * * *' # 08:00 Asia/Tokyo; GitHub may delay scheduled runs.
   workflow_dispatch:
-  # Verify the repair once on main. Result commits cannot trigger this.
-  push:
-    branches: [main]
-    paths: ['collector/test_recovery.py']
 
 permissions:
   contents: write
