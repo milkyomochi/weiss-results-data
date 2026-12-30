@@ -1,4 +1,5 @@
 """One pipeline for scheduled and manual runs, with explicit degraded status."""
+import argparse
 import json
 import os
 import shutil
@@ -8,6 +9,8 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from discover import discover
 from cs_discover import discover_cs
+from collect import pending_recovery
+from integrity import check_ids, ensure_existing_ids, origin
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,11 +40,37 @@ def freshness(before, after, now=None):
                 daysSinceLatest=(now.date()-datetime.fromisoformat(latest).date()).days if latest else None)
 
 
-def ensure_existing_ids(before, after, rejected):
-    missing = {r["id"] for r in before["results"]} - rejected - {r["id"] for r in after["results"]}
-    if missing:
-        sample = ", ".join(sorted(missing)[:5])
-        raise RuntimeError(f"Unexpected loss of {len(missing)} existing result IDs ({sample}); publication stopped")
+def cached_discovery(state, config, now=None):
+    """Explicit same-day recheck only. Never turn an outage into a cache hit."""
+    jst = timezone(timedelta(hours=9))
+    day = (now or datetime.now(jst)).astimezone(jst).date().isoformat()
+    report = next((s for s in state["sources"] if s["id"] == "discovery"), {})
+    if (report.get("status") != "ok" or not report.get("checkedAt")
+            or datetime.fromisoformat(report["checkedAt"]).astimezone(jst).date().isoformat() != day
+            or config.get("lastDiscoveryAt") != day or not report.get("budget")
+            or report["budget"] != config.get("tavilyBudget")):
+        raise RuntimeError("No matching successful search for today")
+    return {**report, "reused": True, "searchesThisRun": 0,
+            "message": "当日の検証済み検索結果を再利用。今回の新規検索は0回。元の検索日時と件数を表示。"}
+
+
+def quality_report(before_pending, config, data, rejected_urls):
+    rows = data["results"]
+    remaining = pending_recovery(config, rows, rejected_urls)
+    present = {origin(r) for r in rows}
+    return dict(records=len(rows), aliases=len(data.get("idAliases", {})),
+                images=sum(len(r.get("images", [])) for r in rows),
+                xRankOnly=sum(r.get("sourceName") == "X" and not any(r.get(k) for k in ("title","player","deck"))
+                              for r in rows),
+                recoveryBefore=len(before_pending), recoveredPosts=len(before_pending & present),
+                recoveryPending=len(remaining))
+
+
+def verify_snapshot():
+    snapshot = read("public-data/snapshot.json")
+    for key, name in (("dataset", "results"), ("collection", "collection")):
+        if snapshot[key] != read(f"public-data/{name}.json") or snapshot[key] != read(f"data/{name}.json"):
+            raise RuntimeError(f"Inconsistent publication: {name}")
 
 
 def blocking_sources(sources):
@@ -50,6 +79,10 @@ def blocking_sources(sources):
     blocking = required - {s["id"] for s in sources}
     for source in sources:
         status = source["status"]
+        if (source.get("accessLimited") or (source["id"]=="official" and source.get("count")==0)
+                or (source["id"]=="cs_discovery" and source.get("requests")==0)):
+            blocking.add(source["id"])
+            continue
         if status == "ok":
             continue
         if status == "pending" and source["id"] == "discovery" and source.get("budget"):
@@ -64,11 +97,20 @@ def blocking_sources(sources):
     return sorted(blocking)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--reuse-discovery", action="store_true",
+                        help="Run direct checks with today's successful Tavily search; spend no credits")
+    args = parser.parse_args(argv)
     before = read("data/results.json")
+    check_ids(before)
     config = read("collector/x_sources.json")
+    excluded = read("data/reviewed.json").get("rejectedResults", [])
+    rejected_urls = {origin(r) for r in excluded}
+    pending = pending_recovery(config, before["results"], rejected_urls)
+    cached = cached_discovery(read("data/collection.json"), config) if args.reuse_discovery else None
     try:
-        discovery = discover(config, os.environ.get("TAVILY_API_KEY", ""),
+        discovery = cached or discover(config, os.environ.get("TAVILY_API_KEY", ""),
                              checkpoint=lambda: write("collector/x_sources.json", config))
     except Exception as error:
         # Do not log exception text, request headers or response bodies.
@@ -82,10 +124,11 @@ def main():
         raise RuntimeError("Collector failed; no data will be published")
     subprocess.run([sys.executable, "-X", "utf8", "collector/collect.py", "--validate-only"], cwd=ROOT, check=True)
     after = read("data/results.json")
-    rejected = {r["id"] for r in read("data/reviewed.json").get("rejectedResults", [])}
+    rejected = {r["id"] for r in excluded}
     ensure_existing_ids(before, after, rejected)
     state = read("data/collection.json")
     state["freshness"] = freshness(before,after)
+    state["quality"] = quality_report(pending, read("collector/x_sources.json"), after, rejected_urls)
     state["sources"] = [s for s in state["sources"] if s["id"] not in {"discovery", "cs_discovery"}] + [discovery, cs_discovery]
     state["schedule"] = dict(enabled=True, label="毎朝8時ごろ（GitHub Actions）", timezone="Asia/Tokyo")
     state["manualUpdateUrl"] = "https://github.com/milkyomochi/weiss-results-data/actions/workflows/collect.yml"
@@ -102,10 +145,11 @@ def main():
     write("public-data/snapshot.json", dict(dataset=after, collection=state))
     for name in ("results.json", "collection.json"):
         shutil.copyfile(ROOT / "data" / name, public / name)
+    verify_snapshot()
     (public / "index.html").write_text('<!doctype html><html lang="ja"><meta charset="utf-8"><title>WS入賞ウォッチ データ</title><h1>WS入賞ウォッチ データ</h1><p><a href="snapshot.json">最新データと収集状態</a></p><p>検索接続時: <a href="https://www.tavily.com/">Powered by Tavily</a></p></html>', encoding="utf-8")
     write(".run-status.json", dict(status=state["runStatus"], failedSources=failures,
-                                   blockingSources=blocking, discovery=discovery))
-    print(json.dumps(dict(records=len(after["results"]), status=state["runStatus"], failedSources=failures, freshness=state["freshness"])))
+                                   blockingSources=blocking, discovery=discovery, quality=state["quality"]))
+    print(json.dumps(dict(quality=state["quality"], status=state["runStatus"], failedSources=failures, freshness=state["freshness"])))
 
 
 if __name__ == "__main__":

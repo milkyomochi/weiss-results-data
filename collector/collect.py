@@ -10,6 +10,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from discover import post_url
+from integrity import (APPROVED, STRENGTH, check_ids, combine_evidence, consolidate,
+                       ensure_existing_ids, norm, origin, same_entry)
 
 ROOT = Path(__file__).resolve().parent.parent
 JST = ZoneInfo("Asia/Tokyo")
@@ -86,7 +88,7 @@ def category(text):
     if "公認" in text:return "sanctioned","発表文に「公認」の明記あり"
     return "unknown","公認・非公認の明記を確認できず"
 def rank_from(text):
-    found=set(re.findall(r"準優勝|(?<!準)優勝|[2-8]位|ベスト(?:4|8|16)|全勝",clean(text)))
+    found=set(re.findall(r"準優勝|(?<!準)優勝|(?<!\d)[2-8]位|ベスト(?:4|8|16)(?!\d)|全勝",clean(text)))
     if len(found)!=1:return None
     return next(iter(found))
 def explicit_date(text):
@@ -94,6 +96,27 @@ def explicit_date(text):
     if not m:return None
     try:return datetime(*map(int,m.groups()),tzinfo=JST).date().isoformat()
     except ValueError:return None
+
+def result_date(text, published):
+    # Announcements about a later meeting often follow the actual result.
+    body=re.split(r"次回|次の大会|次週|次の開催",text,maxsplit=1)[0]
+    date=explicit_date(body)
+    return date if date and (not published or date<=published) and date<=datetime.now(JST).date().isoformat() else None
+
+def other_game(text):
+    return re.search(r"ヴァイス(?:シュヴァルツ)?\s*(?:ロゼ|ブラウ(?!ンダスト))|(?<![a-z])WS[RB](?![a-z])|ホロカ|ホロライブカードゲーム",clean(text),re.I)
+
+def announcement(text):
+    return re.search(r"(?:優勝|全勝)(?:者)?(?:には|賞品|景品|商品|特典)|(?:参加者|参加枠)(?:を)?募集",text) and not re.search(
+        r"優勝(?:者)?(?:は|:)(?!賞品|景品)|(?:優勝|全勝)おめでとう|結果発表",text)
+
+def embedded_post(quote):
+    urls={}
+    for a in quote.find("a"):
+        url=post_url(a.attrs.get("href",""))
+        if url:urls[url.lower()]=url
+    return next(iter(urls.values())) if len(urls)==1 else None
+
 def published_date(text):
     try:return parsedate_to_datetime(text).astimezone(JST).date().isoformat()
     except (ValueError,TypeError,AttributeError):return explicit_date(text or "")
@@ -189,7 +212,7 @@ class Fetcher:
 
 def parse_repost(item):
     heading=clean(item.findtext("title"))
-    if not heading.startswith("【WS】") or any(x in heading for x in ("【WSR】","ヴァイスシュヴァルツロゼ","ヴァイスシュヴァルツブラウ")):return []
+    if not heading.startswith("【WS】") or other_game(heading):return []
     game=match(r"【WS】(.+?)(?:優勝|入賞|準優勝|全勝)デッキレシピ",heading)
     if not game:return []
     content=item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
@@ -201,10 +224,11 @@ def parse_repost(item):
     snippets=quote.find(cls="blogcard-snippet")
     text=snippets[0].text() if snippets else quote.text()
     rank=rank_from(text)
-    if not rank:return []
-    originals=[a.attrs.get("href","") for a in quote.find("a") if re.match(r"https://(?:twitter|x)\.com/[^/]+/status/\d+",a.attrs.get("href",""))]
-    if not originals:return []
-    source=item.findtext("link")
+    if not rank or other_game(text) or announcement(text):return []
+    original=embedded_post(quote)
+    if not original:return []
+    source=item.findtext("link") or ""
+    if urllib.parse.urlsplit(source).hostname!="ws4696.xyz":return []
     source=canonical(source)
     name=match(r"デッキレシピ\((.+)\)【ヴァイス",heading)
     name=re.sub(r"(?:✨)?(?:アルバイト|スタッフ)募集中.*$","",name or "").strip()
@@ -216,10 +240,11 @@ def parse_repost(item):
     fmt= "ネオスタンダード" if "ネオスタンダード" in text else ("タイトル限定" if "タイトルカップ" in text else None)
     event_type="非公認大会" if cat=="independent" else "公認ショップ大会" if cat=="sanctioned" else "ショップ大会" if "ショップ大会" in text else "大会結果"
     # Repost dates cannot resolve 本日 or a yearless date in an old embedded tweet.
-    event_date=explicit_date(text)
+    published=published_date(item.findtext("pubDate"))
+    event_date=result_date(text,published)
     notes="紹介記事内の投稿から成績を確認。使用タイトルは記事の表記。"
     if not event_date:notes+="元投稿の「本日」等から開催日を推定していません。"
-    return [blank(event=(name+" / " if name else "")+event_type,eventDate=event_date,publishedAt=published_date(item.findtext("pubDate")),category=cat,categoryReason=reason,format=fmt,placement=rank,player=player,title=title_name(game),deck=deck,organizer=name or None,sourceUrl=source,sourceName="しろくろ速報",sourceId="reposts",originalUrl=canonical(originals[0]),deckUrl=source,notes=notes,images=deck_images(root,source,canonical(originals[0])))]
+    return [blank(event=(name+" / " if name else "")+event_type,eventDate=event_date,publishedAt=published,category=cat,categoryReason=reason,format=fmt,placement=rank,player=player,title=title_name(game),deck=deck,organizer=name or None,sourceUrl=source,sourceName="しろくろ速報",sourceId="reposts",originalUrl=original,deckUrl=source,notes=notes,images=deck_images(root,source,original))]
 
 def official_blocks(html,url,pub=None):
     root=Tree(html).root
@@ -330,7 +355,9 @@ def collect_feed(fetch,source,pages,old):
             # An individual malformed page must not hide all older results.
             if code in (401,403,404,410,429) or (len(failed_pages)>1 and failed_pages[-2]==page-1):break
             continue
-        if not items:break
+        if not items:
+            if page==1:raise ValueError("RSS先頭ページに記事がありません")
+            break
         for item in items:
             queue_repost_x(item)
             parsed=parse_repost(item);records.extend(parsed)
@@ -346,11 +373,11 @@ def queue_repost_x(item):
     body=item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or item.findtext("description") or ""
     quotes=Tree(body).root.find("blockquote")
     if len(quotes)!=1:return
-    urls=[canonical(a.attrs["href"]) for a in quotes[0].find("a") if re.match(r"https://(?:x|twitter)\.com/[^/]+/status/\d+",a.attrs.get("href",""))]
-    if not urls:return
+    url=embedded_post(quotes[0])
+    if not url:return
     path=ROOT/"collector/x_sources.json";config=json.loads(path.read_text())
-    if any(same_post(p["url"],urls[0]) for p in config.get("posts",[])):return
-    entry=dict(url=urls[0])
+    if any(same_post(p["url"],url) for p in config.get("posts",[])):return
+    entry=dict(url=url)
     text=heading+" "+quotes[0].text()
     if re.search(r"(?<![A-Za-z_])CS(?![A-Za-z_])",text,re.I) or any(o["name"] in text for o in config.get("csOrganizers",[])):entry["eventKind"]="cs"
     config.setdefault("posts",[]).append(entry)
@@ -358,8 +385,8 @@ def queue_repost_x(item):
     write_json(path,config)
 
 def parse_x_single(payload,url,hint=None):
-    hint=hint or {};url=canonical(url)
-    if not re.fullmatch(r"https://x.com/[A-Za-z0-9_]+/status/\d+",url):raise ValueError("Invalid X post URL")
+    hint=hint or {};url=post_url(url)
+    if not url:raise ValueError("Invalid X post URL")
     if not same_post(payload.get("url"),url):raise ValueError("X response does not match post")
     root=Tree(payload.get("html","")).root
     quotes=root.find("blockquote")
@@ -368,7 +395,7 @@ def parse_x_single(payload,url,hint=None):
     if len(paragraphs)!=1:return []
     text=paragraphs[0].text()
     if not re.search(r"ヴァイス|(?<![A-Za-z])WS(?![A-Za-z])",text,re.I) or not re.search(r"大会|ショップ|CS|杯",text):return []
-    if re.search(r"ヴァイスシュヴァルツ(?:ロゼ|ブラウ)|\bWSR\b|【WSB】",text,re.I):return []
+    if other_game(text) or announcement(text):return []
     rank=rank_from(text)
     if not rank or not re.search(r"結果|優勝(?:者|は|:|おめでとう)|全勝(?:は|者)|参加者|開催(?:の|された)",text):return []
     published=None
@@ -383,22 +410,22 @@ def parse_x_single(payload,url,hint=None):
     event_type="非公認大会" if cat=="independent" else "公認大会" if cat=="sanctioned" else "大会結果"
     title=hint.get("title")
     deck=hint.get("deck") or match(r"(?:使用デッキ|デッキ名)\s*[:：]?\s*[「『【]([^」』】]+)[」』】]",text)
-    if not deck:
-        def with_breaks(node):
-            if isinstance(node,str):return node
-            if node.tag=="br":return "\n"
-            return "".join(with_breaks(c) for c in node.children)
-        for line in with_breaks(paragraphs[0]).splitlines():
-            deck=match(r"^(?:使用デッキ(?:名)?|デッキ名|デッキ)\s*[:：]\s*(.+?)(?=\s*(?:コメント\s*[:：]|次回|#|pic\.twitter)|$)",clean(line))
-            if deck:break
+    for line in with_breaks(paragraphs[0]).splitlines():
+        field=re.match(r"^(使用タイトル|使用デッキ(?:名)?|デッキ名|デッキ)\s*:\s*(.+?)(?=\s*(?:コメント\s*:|次回|#|pic\.twitter|https://)|$)",clean(line))
+        if field:
+            value=field[2].strip()
+            if field[1]=="使用タイトル":title=title or value
+            else:deck=deck or value
     if not title and deck in ALIASES:title=title_name(deck)
-    player=match(r"優勝(?:者)?(?:は|:)\s*[「『【]([^」』】]+)[」』】]\s*(?:さん|様)",text) or hint.get("player")
+    player=(match(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*[「『【]([^」』】]{1,50})[」』】]\s*(?:さん|様|選手)",text)
+            or hint.get("player")
+            or match(r"(?:優勝|全勝)(?:者)?(?:は|:)\s*([^\s:「」『』【】、。]{1,30}?)(?:さん|様|選手)(?=[です、。!🎉\s]|$)",text))
     related=list(hint.get("relatedSources") or [])
     if hint.get("sourceUrl") and canonical(hint["sourceUrl"])!=url:
         related.append(dict(url=hint["sourceUrl"],name=hint["sourceName"],publishedAt=hint.get("publishedAt")))
     notes="Xの公開投稿本文で成績を確認。公開日は元投稿に表示された日付。"
     if title and (hint.get("evidence")=="repost" or related):notes+="使用タイトル・画像は紹介記事も参照。"
-    event_date=explicit_date(text) or hint.get("eventDate")
+    event_date=result_date(text,published) or hint.get("eventDate")
     if not event_date:notes+="開催日を「本日」や年のない日付から推定していません。"
     return [blank(event=author+" / "+event_type,eventDate=event_date,publishedAt=published,category=cat,categoryReason=reason,placement=rank,player=player,title=title_name(title),deck=deck,organizer=author,format=hint.get("format"),sourceUrl=url,sourceName="X",sourceId="x",originalUrl=url,deckUrl=hint.get("deckUrl") or url,evidence="primary",notes=notes,images=hint.get("images") or [],relatedSources=related,xCheckedAt=utcnow())]
 
@@ -462,7 +489,7 @@ def ranked_entries(lines):
             m=re.match(r"^(.{1,50}?)(?:選手|さん|様)\s*(?:[「『【(]([^」』】)]+)[」』】)])?$",line)
             if not m:m=re.fullmatch(r"([^()]{1,50})\(([^()]+)\)",line)
             if m:player=clean(m[1]);title=title_name(m[2]) if m[2] else title
-            d=match(r"^使用(?:タイトル|デッキ(?:名)?)?\s*:?\s*(.+?)(?=\s*(?:#|pic\.twitter|https://)|$)",line)
+            d=match(r"^使用(?:(?:タイトル|デッキ(?:名)?)\s*:?|:|\s+)\s*(.+?)(?=\s*(?:#|pic\.twitter|https://)|$)",line)
             if d:
                 if line.startswith("使用タイトル"):title=title_name(d)
                 else:deck=d
@@ -470,7 +497,8 @@ def ranked_entries(lines):
     return entries
 
 def parse_x(payload,url,hint=None):
-    hint=hint or {};url=canonical(url)
+    hint=hint or {};url=post_url(url)
+    if not url:raise ValueError("Invalid X post URL")
     if not same_post(payload.get("url"),url):raise ValueError("X response does not match post")
     root=Tree(payload.get("html","")).root;quotes=root.find("blockquote")
     if len(quotes)!=1 or len(quotes[0].find("p"))!=1:return []
@@ -486,7 +514,7 @@ def parse_x(payload,url,hint=None):
     context=hint.get("contextSourceUrl")
     reviewed_context=hint.get("game")=="ws" and event and context and safe_url(context)
     if not re.search(r"ヴァイス|(?<![A-Za-z])WS(?![A-Za-z])",text,re.I) and not reviewed_context:return []
-    if re.search(r"ヴァイスシュヴァルツ(?:ロゼ|ブラウ)|\bWSR\b|\bWSB\b|ホロカ|ホロライブカードゲーム",text,re.I):return []
+    if other_game(text) or announcement(text):return []
     entries=ranked_entries(lines)
     if not entries:return []
     published=None
@@ -549,20 +577,37 @@ def due_posts(posts, now=None):
         ready.append((url,entry))
     return sorted(ready,key=lambda pair:(bool(pair[1].get("lastCheckedAt")), -int(pair[0].rsplit("/",1)[-1]) if pair[0].rsplit("/",1)[-1].isdigit() else 0))
 
-def x_queue(discovery, hints, rejected, cs_mode):
-    """Check new links first, then recover parsed posts missing from published data."""
+def unique_posts(discovery):
     def priority(p):
         return (bool(p.get("contextSourceUrl") or p.get("entries")),p.get("lastCheckedAt") or "")
 
-    unique={}
+    unique={};parsed=set()
     for entry in discovery.setdefault("posts",[]):
         url=post_url(entry["url"])
         if not url:continue
         key=url.lower()
+        if entry.get("lastCheckOutcome")=="parsed":parsed.add(key)
         # Earlier searches sometimes queued a second casing of the same link.
         # Prefer reviewed context, then the most recent check.
         if key not in unique or priority(entry)>priority(unique[key]):
             unique[key]=entry
+    # The differently-cased checkpoint may have failed on a later refresh.
+    # Keep the latest attempt's cooldown and the earlier recovery obligation.
+    for key in parsed:
+        if unique[key].get("lastCheckOutcome")=="error":unique[key]["recoveryPending"]=True
+    return unique
+
+def needs_recovery(entry):
+    return entry.get("lastCheckOutcome")=="parsed" or bool(entry.get("recoveryPending"))
+
+def pending_recovery(discovery, rows, rejected):
+    present={origin(r) for r in rows}
+    return {key for key,p in unique_posts(discovery).items()
+            if key not in present and key not in rejected and needs_recovery(p)}
+
+def x_queue(discovery, hints, rejected, cs_mode):
+    """Check new links first, reserving a few slots to prevent recovery starvation."""
+    unique=unique_posts(discovery)
     for key,rows in hints.items():
         if key not in unique:
             entry={"url":rows[0].get("originalUrl") or rows[0]["sourceUrl"]}
@@ -577,7 +622,8 @@ def x_queue(discovery, hints, rejected, cs_mode):
         if not existing and key in rejected:continue
         # Search checkpoints survive aborted publications. Re-fetch the public
         # body; a previous "parsed" marker alone is never evidence for a row.
-        if not existing and entry.get("lastCheckOutcome")=="parsed":
+        if not existing and needs_recovery(entry):
+            if entry.get("recoveryPending") and not due_posts({url:entry}):continue
             recovery.append((url,entry))
         else:
             posts[url]=entry
@@ -585,12 +631,15 @@ def x_queue(discovery, hints, rejected, cs_mode):
     recovery.sort(key=lambda pair:pair[1].get("lastCheckedAt") or "",reverse=True)
     unseen=[pair for pair in ready if not pair[1].get("lastCheckedAt")]
     retries=[pair for pair in ready if pair[1].get("lastCheckedAt")]
-    ordered=[]
-    for batch in (unseen,recovery,retries):
-        ordered.extend(prioritize_posts(dict(batch),discovery.get("csOrganizers",[])) if cs_mode else batch)
-    return ordered
+    if cs_mode:
+        unseen,recovery,retries=[prioritize_posts(dict(batch),discovery.get("csOrganizers",[]))
+                                 for batch in (unseen,recovery,retries)]
+    cut=(40 if cs_mode else 20)-min(4,len(recovery))
+    return unseen[:cut]+recovery[:4]+unseen[cut:]+recovery[4:]+retries
 
 def collect_x(fetch,source,pages,old):
+    if getattr(fetch,"x_blocked",False) is True:
+        raise RuntimeError("Xのアクセス制限を検出したため、この実行での追加取得を中止")
     discovery=json.loads((ROOT/"collector/x_sources.json").read_text())
     hints={}
     for r in old:
@@ -598,7 +647,7 @@ def collect_x(fetch,source,pages,old):
         if url:hints.setdefault(url.lower(),[]).append(r)
     reviewed_path=ROOT/"data/reviewed.json"
     reviewed=json.loads(reviewed_path.read_text()) if reviewed_path.exists() else {}
-    rejected={(r.get("originalUrl") or r.get("sourceUrl","")).lower() for r in reviewed.get("rejectedResults",[])}
+    rejected={origin(r) for r in reviewed.get("rejectedResults",[])}
     results=[];failures=0;skipped=0;attempts=0;rechecked=0
     cs_mode=source["id"]=="cs"
     ordered=x_queue(discovery,hints,rejected,cs_mode)
@@ -612,7 +661,7 @@ def collect_x(fetch,source,pages,old):
         if checked and all(t and (datetime.now(timezone.utc)-datetime.fromisoformat(t)).total_seconds()<7*86400 for t in checked):continue
         if attempts >= (40 if cs_mode else 20):break
         attempts+=1
-        recovering=not existing and entry.get("lastCheckOutcome")=="parsed"
+        recovering=not existing and needs_recovery(entry)
         if recovering:rechecked+=1
         outcome="error";found=[];http_status=None
         try:
@@ -633,8 +682,12 @@ def collect_x(fetch,source,pages,old):
             failures+=1
             print(f"  X {attempts}: {type(e).__name__}: {str(e)[:120]}",flush=True)
         entry.update(lastCheckedAt=utcnow(),lastCheckOutcome=outcome)
+        if recovering and outcome=="error":entry["recoveryPending"]=True
+        else:entry.pop("recoveryPending",None)
         audit.append(dict(url=url,outcome=outcome,records=len(found),httpStatus=http_status,recovery=recovering))
-        if http_status==429:break
+        if http_status in (401,403,429):
+            fetch.x_blocked=True
+            break
         time.sleep(.5)
     # Existing queue objects are updated in place. Preserve candidates added by the feed.
     write_json(ROOT/"collector/x_sources.json",discovery)
@@ -643,6 +696,7 @@ def collect_x(fetch,source,pages,old):
     if rechecked:message+=f"未掲載候補{rechecked}件を再確認。"
     if skipped:message+=f"対応が曖昧な投稿等は{skipped}件除外。"
     if failures:message+=f"{failures}件は取得できませんでした。"
+    if getattr(fetch,"x_blocked",False) is True:message+="アクセス制限のため追加取得を中止。"
     if cs_mode:
         watched=[o for o in discovery.get("csOrganizers",[]) if o.get("priority")]
         if watched:message+="優先確認："+"・".join(o["name"] for o in watched)+"。"
@@ -673,7 +727,8 @@ def validate(record):
     if record["evidence"] not in {"primary","repost","search"}:raise ValueError("Invalid evidence")
     if record.get("eventKind") not in {None,"cs"}:raise ValueError("Invalid event kind")
     if record.get("role") not in {None,"先鋒","中堅","大将"}:raise ValueError("Invalid team role")
-    if not record["placement"] or not record["event"]:raise ValueError("Missing event/placement")
+    if any(not clean(record[k]) for k in ("id","placement","event","sourceUrl","sourceName")):
+        raise ValueError("Missing identity, event, placement or source")
     for field in ("sourceUrl","originalUrl","deckUrl","contextSourceUrl"):
         if record.get(field):
             p=urllib.parse.urlsplit(record[field])
@@ -686,7 +741,8 @@ def validate(record):
         if not safe_url(source.get("url","")):raise ValueError("Unsafe related source URL")
     for field in ("eventDate","publishedAt"):
         if record.get(field):
-            day=datetime.strptime(record[field][:10],"%Y-%m-%d").date()
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",record[field]):raise ValueError("Invalid date format")
+            day=datetime.strptime(record[field],"%Y-%m-%d").date()
             if day>datetime.now(JST).date():raise ValueError("Future result date")
     if any(k in record.get("event","")+str(record.get("title") or "") for k in ("ヴァイスシュヴァルツロゼ","ヴァイスシュヴァルツブラウ")):raise ValueError("Excluded game")
     return True
@@ -698,17 +754,34 @@ def write_json(path,value):
 
 def merge(previous,incoming):
     out={r["id"]:r for r in previous}
-    weights={"search":0,"repost":1,"primary":2}
     for r in incoming:
         validate(r);existing=out.get(r["id"])
+        target=APPROVED.get(r["id"])
+        if target in out:
+            # A replay of an old recipe can still hash to its retired ID.
+            kept=consolidate([out[target],r],{r["id"]:target})[0]
+            if (r.get("xCheckedAt") or "")>(kept.get("xCheckedAt") or ""):
+                kept["xCheckedAt"]=r["xCheckedAt"]
+            out[target]=kept
+            continue
+        if existing and origin(r).startswith("https://x.com/") and not same_entry(existing,r):
+            # The legacy key used just a post and title. Never overwrite another
+            # player's result when two players used the same deck.
+            if not r.get("player") or r.get("entryKey"):
+                raise ValueError("Conflicting X result identity: "+r["id"])
+            r={**r,"entryKey":"|".join((r["placement"],r.get("role") or "",r["player"],""))}
+            r["id"]=key(r)
+            existing=out.get(r["id"])
         if not existing:
             url=canonical(r.get("originalUrl") or r["sourceUrl"])
             if url.startswith("https://ws-tcg.com/") and r.get("player"):
-                candidates=[v for v in out.values() if canonical(v.get("originalUrl") or v["sourceUrl"])==url and v.get("event")==r.get("event") and v.get("player")==r["player"] and v.get("placement")==r["placement"] and (not v.get("title") or not r.get("title") or v["title"]==r["title"])]
+                candidates=[v for v in out.values() if v["sourceUrl"]==r["sourceUrl"] and same_entry(v,r)
+                    and (v.get("title") in (None,"","-") or r.get("title") in (None,"","-")
+                         or norm(v["title"])==norm(r["title"]))]
                 if len(candidates)==1:
                     existing=candidates[0];r={**r,"id":existing["id"]}
             matches=[v for v in out.values() if url.startswith("https://x.com/") and canonical(v.get("originalUrl") or v["sourceUrl"]).lower()==url.lower()]
-            entrant_matches=[v for v in matches if v.get("placement")==r.get("placement") and v.get("player")==r.get("player") and r.get("player") and v.get("role")==r.get("role")]
+            entrant_matches=[v for v in matches if r.get("player") and v.get("player")==r["player"] and same_entry(v,r)]
             if len(entrant_matches)==1 and (r.get("entryKey") or entrant_matches[0].get("entryKey")):
                 existing=entrant_matches[0];r={**r,"id":existing["id"],"entryKey":existing.get("entryKey") or r.get("entryKey")}
             elif not r.get("entryKey") and any(v.get("entryKey") for v in matches):
@@ -727,17 +800,14 @@ def merge(previous,incoming):
                     existing=compatible[0]
                     r={**r,"id":existing["id"]}
         if existing:
-            lower=weights[r["evidence"]]<weights[existing["evidence"]]
+            lower=STRENGTH[r["evidence"]]<STRENGTH[existing["evidence"]]
             merged=dict(existing) if lower else {**existing,**{k:v for k,v in r.items() if v is not None}}
             merged["id"]=r["id"]
             for field in ("title","deck","player","organizer","area","format"):
                 if not merged.get(field) and r.get(field):merged[field]=r[field]
-            merged["images"]=list({img["url"]:img for img in [*existing.get("images",[]),*r.get("images",[])]}.values())[:4]
-            related=[*existing.get("relatedSources",[]),*r.get("relatedSources",[])]
+            if merged.get("title")=="-" and existing.get("title"):merged["title"]=existing["title"]
             secondary=r if lower else existing
-            if secondary["sourceUrl"]!=merged["sourceUrl"]:
-                related.append(dict(url=secondary["sourceUrl"],name=secondary["sourceName"],publishedAt=secondary.get("publishedAt")))
-            merged["relatedSources"]=list({s["url"]:s for s in related if s["url"]!=merged["sourceUrl"]}.values())
+            merged=combine_evidence(merged,secondary)
             merged["collectedAt"]=existing["collectedAt"]
             # A parser with no category evidence cannot undo a verified classification.
             if r["category"]=="unknown" and existing["category"]!="unknown":
@@ -765,11 +835,14 @@ def main():
     if not 1<=opt.pages<=8:args.error("--pages must be 1..8")
     result_path=ROOT/"data/results.json";state_path=ROOT/"data/collection.json"
     data=json.loads(result_path.read_text());state=json.loads(state_path.read_text())
+    check_ids(data)
+    previous=data.copy()
     if opt.validate_only:
         for r in data["results"]:validate(r)
-        assert len({r["id"] for r in data["results"]})==len(data["results"]),"Duplicate result ids"
         print(json.dumps({"valid":True,"records":len(data["results"])}));return
     before={r["id"] for r in data["results"]};incoming=[];statuses=[]
+    data["results"]=consolidate(data["results"])
+    data["idAliases"]={**data.get("idAliases",{}),**{k:v for k,v in APPROVED.items() if k in before}}
     if not opt.merge_only:
         fetch=Fetcher()
         for source in json.loads((ROOT/"collector/sources.json").read_text()):
@@ -781,19 +854,23 @@ def main():
                 print(f"  {len(found)} records; {errors} failed pages",flush=True)
                 incoming.extend(found)
                 statuses.append(dict(id=source["id"],name=source["name"],url=source["url"],status="partial" if errors else "ok",checkedAt=stamp,count=len(found),message=message,attempted=attempted,failed=errors))
+                if source["adapter"] in {"x","x_cs"} and getattr(fetch,"x_blocked",False):
+                    statuses[-1]["accessLimited"]=True
             except Exception as e:
                 print("  "+str(e)[:100],flush=True)
                 statuses.append(dict(id=source["id"],name=source["name"],url=source["url"],status="error",checkedAt=stamp,count=0,message="取得できませんでした。既存の結果は保持しています。 "+str(e)[:100]))
-        state["lastRun"]=utcnow();state["sources"]=list({s["id"]:s for s in [*state["sources"],*statuses]}.values())
+        state["lastRun"]=utcnow()
+        state["sources"]=list({s["id"]:s for s in [*state["sources"],*statuses]}.values()) if opt.source else statuses
     reviewed_path=ROOT/"data/reviewed.json"
     rejected_ids=set()
     if reviewed_path.exists():
         reviewed=json.loads(reviewed_path.read_text())
-        incoming.extend(reviewed["results"])
+        incoming.extend(r for r in reviewed["results"] if r["id"] not in data["idAliases"])
         rejected_ids={r["id"] for r in reviewed.get("rejectedResults",[]) if r.get("id")}
         # Supplemental searches report their own checked time; stale searches never
         # overwrite a fresh successful feed status or pretend to run again.
         for s in reviewed.get("sources",[]):
+            if s["id"] not in {"cs_reviewed","ingestion_review","cs_reports"}:continue
             current=next((x for x in state["sources"] if x["id"]==s["id"]),None)
             if not current:state["sources"].append(s)
             elif (s.get("checkedAt") or "") >= (current.get("checkedAt") or ""):
@@ -801,7 +878,9 @@ def main():
     # Retired collection source; retain its previously published results.
     state["sources"]=[s for s in state["sources"] if s["id"]!="labo"]
     archive_review_statuses(state)
-    data["results"]=[r for r in merge(data["results"],incoming) if r["id"] not in rejected_ids]
+    data["results"]=consolidate([r for r in merge(data["results"],incoming) if r["id"] not in rejected_ids])
+    for r in data["results"]:validate(r)
+    ensure_existing_ids(previous,data,rejected_ids)
     data["updatedAt"]=utcnow();data["schemaVersion"]=3
     added=len({r["id"] for r in data["results"]}-before)
     state["lastAdded"]=(state.get("lastAdded",0)+added) if opt.merge_only else added

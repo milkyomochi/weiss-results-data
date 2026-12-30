@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '0 23 * * *' # 08:00 Asia/Tokyo; GitHub may delay scheduled runs.
   workflow_dispatch:
+  # One verification after this quality update, with no paid search.
+  push:
+    branches: [main]
+    paths: ['collector/test_quality.py']
 
 permissions:
   contents: write
@@ -21,13 +25,19 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Test collector before using search credits
-        run: python -X utf8 -m unittest discover -s collector
+        run: |
+          python -X utf8 -m unittest discover -s collector
+          python -X utf8 collector/collect.py --validate-only
+      - name: Recheck direct sources with the same-day search cache
+        if: github.event_name == 'push'
+        run: python -X utf8 collector/run.py --reuse-discovery
       - name: Collect, deduplicate and validate
+        if: github.event_name != 'push'
         env:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           PYTHONUTF8: '1'
@@ -44,7 +54,7 @@ jobs:
           fi
       - name: Save collection diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: collection-diagnostics
           include-hidden-files: true
@@ -61,12 +71,12 @@ jobs:
             git commit -m 'Update tournament results'
             git push
           fi
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: public-data
       - name: Publish validated results and status
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
       - name: Report coverage and flag source outages
         run: |
@@ -76,6 +86,7 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
               f.write('Validated data was published. Collection status: ' + state['status'] + '\n')
               f.write('Sources needing attention: ' + ', '.join(state['failedSources']) + '\n')
+              f.write('\nPublished data checks:\n```json\n' + json.dumps(state['quality'], indent=2) + '\n```\n')
               f.write('\nTavily discovery report:\n```json\n' + json.dumps(state['discovery'], ensure_ascii=False, indent=2) + '\n```\n')
           if state['blockingSources']:
               print('::error::Collection outage: ' + ', '.join(state['blockingSources']))
